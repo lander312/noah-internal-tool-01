@@ -1311,9 +1311,6 @@
         <p class="sub">橘色實心的是產品、半透明黃框是 POF 袋（產品外框為虛線、袋子為實線）。按播放看產品從開口滑入、袋子再收縮包緊的過程；也可以拖動進度拉桿停在任何狀態，拖動畫面可以旋轉視角。</p>
         <div class="stage" id="bagStage">
           <div id="bagCanvasWrap"></div>
-          <div class="dim-label" id="lblOpen">開口 320 mm</div>
-          <div class="dim-label" id="lblLen">長邊 640 mm</div>
-          <div class="dim-label in" id="lblIn">產品由此裝入 →</div>
           <div class="stage-fallback" id="bagFallback" hidden>3D 預覽需要載入 Three.js 函式庫，目前無法顯示；上方算出的袋子尺寸不受影響。</div>
         </div>
         <div class="bag-controls">
@@ -3904,9 +3901,8 @@
             card.classList.toggle("selected", on);
             card.setAttribute("aria-pressed", on ? "true" : "false");
           });
-          $("lblOpen").textContent = "開口 " + fmtMm(d.opening) + " mm";
-          $("lblLen").textContent = "長邊 " + fmtMm(d.len) + " mm";
           B3.dims = d;
+          if (B3.ok && B3.lblOpenObj) syncBagLabels();
           if (B3.ok && !$("panelBag").hidden) applyBagFrame();
         }
         ["bagL", "bagW", "bagH"].forEach(function(id){
@@ -4047,6 +4043,70 @@
           for (var i = 0; i < 6; i++) a.setXYZ(i, pts[i][0], pts[i][1], pts[i][2]);
           a.needsUpdate = true;
         }
+        /* 尺寸標籤改用 Three.js Sprite（CanvasTexture 畫文字）直接畫進 WebGL 畫布：
+           captureStream 只錄得到畫布本身，HTML 浮層不會進影片，Sprite 才會跟著錄進去。
+           Sprite 永遠面向鏡頭，拖動旋轉視角時標籤跟著場景走、字保持正向可讀。 */
+        function createBagLabel(color, borderColor, worldH){
+          var canvas = document.createElement("canvas");
+          var ctx = canvas.getContext("2d");
+          var tex = new THREE.CanvasTexture(canvas);
+          tex.minFilter = THREE.LinearFilter;
+          tex.generateMipmaps = false;
+          var mat = new THREE.SpriteMaterial({map:tex, transparent:true, depthTest:false, depthWrite:false});
+          var sprite = new THREE.Sprite(mat);
+          sprite.renderOrder = 20;
+          sprite.frustumCulled = false;
+          return {sprite:sprite, canvas:canvas, ctx:ctx, tex:tex, color:color, borderColor:borderColor, worldH:worldH, text:"", force:true, aspect:3};
+        }
+        function redrawBagLabel(obj){
+          if (!obj || !obj.text) return;
+          var font = "700 52px \"Noto Sans TC\", system-ui, -apple-system, \"PingFang TC\", \"Microsoft JhengHei\", sans-serif";
+          var ctx = obj.ctx;
+          ctx.font = font;
+          var tw = ctx.measureText(obj.text).width;
+          var padX = 34, h = 88;
+          var w = Math.max(120, Math.ceil(tw + padX * 2));
+          obj.canvas.width = w;
+          obj.canvas.height = h;
+          ctx = obj.ctx;
+          ctx.font = font;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.clearRect(0, 0, w, h);
+          var r = (h - 6) / 2;
+          ctx.beginPath();
+          if (typeof ctx.roundRect === "function") ctx.roundRect(3, 3, w - 6, h - 6, r);
+          else ctx.rect(3, 3, w - 6, h - 6);
+          ctx.fillStyle = "rgba(8,12,9,0.88)";
+          ctx.fill();
+          ctx.lineWidth = 4;
+          ctx.strokeStyle = obj.borderColor;
+          ctx.stroke();
+          ctx.shadowColor = "rgba(0,0,0,0.65)";
+          ctx.shadowBlur = 4;
+          ctx.shadowOffsetY = 1;
+          ctx.fillStyle = obj.color;
+          ctx.fillText(obj.text, w / 2, h / 2 + 2);
+          ctx.shadowBlur = 0;
+          ctx.shadowOffsetY = 0;
+          obj.tex.needsUpdate = true;
+          obj.aspect = w / h;
+          var ms0 = B3.modelScale || 0.6;
+          obj.sprite.scale.set(obj.worldH * obj.aspect * ms0, obj.worldH * ms0, 1);
+          obj.force = false;
+        }
+        function setBagLabelText(obj, text){
+          if (!obj) return;
+          if (obj.text !== text){ obj.text = text; obj.force = true; }
+          if (obj.force) redrawBagLabel(obj);
+        }
+        function syncBagLabels(){
+          var d = B3.dims;
+          if (!d || !B3.lblOpenObj) return;
+          setBagLabelText(B3.lblOpenObj, "開口 " + fmtMm(d.opening) + " mm");
+          setBagLabelText(B3.lblLenObj, "長邊 " + fmtMm(d.len) + " mm");
+          setBagLabelText(B3.lblInObj, "產品由此裝入 →");
+        }
         function initBag3D(){
           if (B3.ok) return;
           var wrap = $("bagCanvasWrap");
@@ -4144,11 +4204,32 @@
           model.add(aOpen);
           model.add(aLen);
           model.add(aIn);
+          var lblOpenObj = createBagLabel("#ffe9a8", "rgba(245,197,66,0.95)", 0.74);
+          var lblLenObj = createBagLabel("#ffe9a8", "rgba(245,197,66,0.95)", 0.74);
+          var lblInObj = createBagLabel("#ffd9a0", "rgba(255,217,160,0.9)", 0.60);
+          /* 標籤 Sprite 掛在場景層（不掛 model）：位置每幀由錨點世界座標換算，
+             「裝入」標籤再用鏡頭空間固定往左下偏移，任何旋轉角度都不會跟「開口」標籤疊在一起 */
+          scene.add(lblOpenObj.sprite);
+          scene.add(lblLenObj.sprite);
+          scene.add(lblInObj.sprite);
+          B3.tmpV = new THREE.Vector3();
+          B3.tmpR = new THREE.Vector3();
+          B3.tmpU = new THREE.Vector3();
           B3.renderer = renderer; B3.scene = scene; B3.camera = camera; B3.shadow = shadow;
           B3.model = model; B3.prod = prod; B3.prodEdges = prodEdges;
           B3.bagGroup = bagGroup; B3.bagMesh = bagMesh;
           B3.lineOpen = lineOpen; B3.lineLen = lineLen;
           B3.aOpen = aOpen; B3.aLen = aLen; B3.aIn = aIn;
+          B3.lblOpenObj = lblOpenObj; B3.lblLenObj = lblLenObj; B3.lblInObj = lblInObj;
+          B3.sprOpen = lblOpenObj.sprite; B3.sprLen = lblLenObj.sprite; B3.sprIn = lblInObj.sprite;
+          syncBagLabels();
+          if (document.fonts && document.fonts.ready){
+            document.fonts.ready.then(function(){
+              [lblOpenObj, lblLenObj, lblInObj].forEach(function(o){ o.force = true; });
+              syncBagLabels();
+              if (B3.ok) applyBagFrame();
+            });
+          }
           B3.ok = true;
           B3.prodKey = "";
           var cv = renderer.domElement;
@@ -4191,15 +4272,6 @@
           B3.prodEdges.geometry = eg;
           B3.prodEdges.computeLineDistances();
         }
-        function placeBagLabel(el, obj){
-          var wrap = $("bagCanvasWrap");
-          var v = new THREE.Vector3();
-          obj.getWorldPosition(v);
-          v.project(B3.camera);
-          el.style.left = ((v.x * 0.5 + 0.5) * wrap.clientWidth) + "px";
-          el.style.top = ((-v.y * 0.5 + 0.5) * wrap.clientHeight) + "px";
-          el.style.opacity = v.z < 1 ? "1" : "0";
-        }
         function bagPhase(){
           return {
             slide: Math.min(B3.progress / 0.55, 1),
@@ -4220,11 +4292,13 @@
           if (!d || !d.valid){
             B3.model.visible = false;
             if (B3.shadow) B3.shadow.visible = false;
+            if (B3.sprOpen){ B3.sprOpen.visible = false; B3.sprLen.visible = false; B3.sprIn.visible = false; }
             B3.renderer.render(B3.scene, B3.camera);
             return;
           }
           B3.model.visible = true;
           if (B3.shadow) B3.shadow.visible = true;
+          if (B3.sprOpen){ B3.sprOpen.visible = true; B3.sprLen.visible = true; B3.sprIn.visible = true; }
           bag3dSetProduct(d);
           var u = 0.01;
           var ph = bagPhase();
@@ -4239,7 +4313,8 @@
           var zStart = (d.len / 2 + d.L / 2 + 90) * u;
           B3.prod.position.set(0, d.H * u / 2, lerp(zStart, 0, se));
           var extent = Math.max(d.opening, d.len, d.len / 2 + d.L + 90);
-          B3.model.scale.setScalar(5.6 / (extent * u));
+          B3.modelScale = 5.6 / (extent * u);
+          B3.model.scale.setScalar(B3.modelScale);
           B3.model.rotation.set(B3.rotX, B3.rotY, 0);
           var hw = bagW * u / 2, topY = bagH * u + 0.32, frontZ = bagL * u / 2;
           setDimLine(B3.lineOpen, [
@@ -4253,13 +4328,27 @@
             [lx - 0.16, 0.05, -hl], [lx + 0.16, 0.05, -hl],
             [lx - 0.16, 0.05, hl], [lx + 0.16, 0.05, hl]
           ]);
-          B3.aOpen.position.set(0, bagH * u + 0.8, frontZ);
-          B3.aLen.position.set(hw + 1.0, bagH * u * 0.5, 0);
-          B3.aIn.position.set(-hw - 1.05, bagH * u * 0.55, frontZ + 0.1);
+          B3.aOpen.position.set(0, bagH * u + 1.3, frontZ - 0.3);
+          B3.aLen.position.set(hw + 1.45, bagH * u * 0.5, 0);
+          B3.aIn.position.set(-hw - 1.55, bagH * u * 0.55, frontZ + 0.1);
+          syncBagLabels();
+          if (B3.sprOpen){
+            [B3.lblOpenObj, B3.lblLenObj, B3.lblInObj].forEach(function(o){
+              o.sprite.scale.set(o.worldH * o.aspect * B3.modelScale, o.worldH * B3.modelScale, 1);
+            });
+            B3.aOpen.getWorldPosition(B3.tmpV);
+            B3.sprOpen.position.copy(B3.tmpV);
+            B3.aLen.getWorldPosition(B3.tmpV);
+            B3.sprLen.position.copy(B3.tmpV);
+            B3.aIn.getWorldPosition(B3.tmpV);
+            B3.sprIn.position.copy(B3.tmpV);
+            /* 鏡頭空間偏移：不管模型轉到哪個角度，「裝入」標籤都固定在錨點的左下方，
+               不會被「開口」標籤擋住；Sprite 本身永遠正向面向鏡頭 */
+            B3.tmpR.set(1, 0, 0).applyQuaternion(B3.camera.quaternion);
+            B3.tmpU.set(0, 1, 0).applyQuaternion(B3.camera.quaternion);
+            B3.sprIn.position.addScaledVector(B3.tmpR, -0.45).addScaledVector(B3.tmpU, -0.8);
+          }
           B3.renderer.render(B3.scene, B3.camera);
-          placeBagLabel($("lblOpen"), B3.aOpen);
-          placeBagLabel($("lblLen"), B3.aLen);
-          placeBagLabel($("lblIn"), B3.aIn);
           $("bagStatus").textContent = bagStatusText();
           if (!B3.sliderActive) $("bagProgress").value = String(Math.round(B3.progress * 1000));
         }
@@ -4322,7 +4411,7 @@
         $("bagProgress").addEventListener("change", function(){ B3.sliderActive = false; });
 
         /* ---------------- 匯出影片（captureStream + MediaRecorder，瀏覽器內建錄製） ----------------
-           錄的是 WebGL 畫布本身（產品、袋子、舞台）；HTML 尺寸標籤與按鈕是 DOM 元素，不會進影片。
+           錄的是 WebGL 畫布本身（產品、袋子、舞台與畫在場景裡的 Sprite 尺寸標籤都會進影片）；控制區按鈕是 DOM 元素，不會進影片。
            mimeType 依序挑第一個支援的：MP4 (avc1) → MP4 → WebM (vp9) → WebM；
            瀏覽器只支援 WebM 時，檔名與提示改成 .webm 並說明不支援 MP4 錄製。 */
         var BAG_MIME_CANDIDATES = [
