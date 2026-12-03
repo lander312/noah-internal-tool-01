@@ -584,6 +584,84 @@
       }
       .dash-copy:hover{border-color:#fff;background:rgba(255,255,255,.22)}
       .dash-copy svg{width:17px;height:17px;flex:none}
+      /* ---------- bag size tab ---------- */
+      .fields.bag-fields{grid-template-columns:repeat(3,1fr)}
+      @media (max-width:560px){.fields.bag-fields{grid-template-columns:1fr}}
+      .formula-box{margin-top:16px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:0;overflow:hidden}
+      .formula-head{
+        appearance:none;border:0;background:transparent;color:var(--muted);
+        font:inherit;font-size:13.5px;font-weight:700;line-height:1.4;
+        width:100%;padding:11px 16px;cursor:pointer;
+        display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;
+      }
+      .formula-head:hover{color:var(--ink)}
+      .formula-head:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+      .formula-chev{width:16px;height:16px;flex:none;transition:transform .2s}
+      .formula-box.is-open .formula-chev{transform:rotate(180deg)}
+      .formula-body{padding:0 16px 6px}
+      .formula-body[hidden]{display:none}
+      .frow{display:flex;justify-content:space-between;align-items:baseline;gap:10px 18px;padding:8px 0;border-bottom:1px dashed var(--line);flex-wrap:wrap}
+      .frow:last-child{border-bottom:0}
+      .frow .fk2{font-weight:700;font-size:14.5px}
+      .frow .fc{color:var(--muted);font-variant-numeric:tabular-nums;font-size:14.5px}
+      .frow .fc b{color:var(--ink)}
+      .bag-plans{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+      @media (max-width:680px){.bag-plans{grid-template-columns:1fr}}
+      .plan-card{
+        border:1.5px solid var(--line);border-radius:12px;padding:16px;background:var(--surface);
+        cursor:pointer;transition:border-color .15s,background .15s;
+      }
+      .plan-card:hover{border-color:var(--accent)}
+      .plan-card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+      .plan-card.selected{border-color:var(--accent);background:var(--accent-soft)}
+      .plan-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+      .plan-code{font-size:11px;font-weight:900;letter-spacing:.09em;color:var(--muted)}
+      .plan-card.selected .plan-code{color:var(--accent)}
+      .plan-name{font-size:16.5px;font-weight:900}
+      .plan-badge{font-size:11.5px;font-weight:900;background:var(--accent-2-soft);color:var(--accent-2-dark);border-radius:999px;padding:2px 9px}
+      .plan-dims{font-size:22px;font-weight:900;font-variant-numeric:tabular-nums;margin:9px 0 4px;line-height:1.3}
+      .plan-desc{font-size:13.5px;color:var(--muted);margin:0 0 12px}
+      .plan-actions{display:flex;gap:8px;flex-wrap:wrap}
+      /* 3D stage：深色舞台面板（頁面本身維持淺色） */
+      .stage{position:relative;border-radius:12px;overflow:hidden;background:#182420;aspect-ratio:16/10;min-height:300px}
+      @media (max-width:560px){.stage{aspect-ratio:4/3.3}}
+      #bagCanvasWrap{position:absolute;inset:0}
+      #bagCanvasWrap canvas{display:block;touch-action:none;cursor:grab}
+      #bagCanvasWrap canvas:active{cursor:grabbing}
+      .dim-label{
+        position:absolute;left:0;top:0;transform:translate(-50%,-50%);z-index:3;
+        background:rgba(8,12,9,.8);color:#ffe9a8;border:1px solid rgba(245,197,66,.55);
+        font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap;
+        pointer-events:none;font-variant-numeric:tabular-nums;
+      }
+      .dim-label.in{color:#ffd9a0;border-color:rgba(255,217,160,.5)}
+      .stage-fallback{
+        position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;
+        text-align:center;color:#e8f0e9;padding:24px;font-size:14.5px;line-height:1.6;
+      }
+      .stage-fallback[hidden]{display:none}
+      .bag-controls{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+      .bag-controls input[type=range]{flex:1 1 150px;margin:0}
+      .bag-status{
+        font-size:13px;font-weight:900;background:var(--surface-2);border:1px solid var(--line);
+        border-radius:999px;padding:5px 12px;white-space:nowrap;font-variant-numeric:tabular-nums;
+      }
+      #btnBagExport.recording{
+        opacity:1;border-color:var(--danger);background:var(--danger-soft);color:var(--danger);cursor:progress;
+      }
+      #btnBagExport.recording:hover{border-color:var(--danger);filter:none}
+      @keyframes bagRecPulse{0%,100%{opacity:1}50%{opacity:.35}}
+      #btnBagExport.recording .rec-dot{animation:bagRecPulse 1s ease-in-out infinite}
+      .rec-dot{width:9px;height:9px;border-radius:50%;background:var(--danger);flex:none;display:none}
+      #btnBagExport.recording .rec-dot{display:inline-block}
+      #btnBagExport.recording svg{display:none}
+      @media (max-width:560px){
+        .tab{padding:9px 6px;gap:6px}
+        .tab svg{width:19px;height:19px}
+        .tab .tt{font-size:14px}
+      }
+      @media (max-width:480px){.tab svg{display:none}}
+      @media (prefers-reduced-motion: reduce){.plan-card{transition:none}}
       footer{color:var(--muted);font-size:13px;text-align:center;margin-top:8px}
       /* toast */
       .toast{
@@ -594,8 +672,8 @@
       }
       .toast.show{opacity:1;transform:translate(-50%,0)}
       @media (prefers-reduced-motion: reduce){
-        .toast,.coef-marker,.margin-fill,.break-btn .chev,.sort-btn,.sort-arrow,.fwd-cond-chev{transition:none}
-        .dash-status.warn,.dash-status.bad,.dash-status.warn svg,.dash-status.bad svg,.suggest-btn.attention,#btnAdd.is-new,#btnAdd.is-new .new-badge,input.just-filled{animation:none}
+        .toast,.coef-marker,.margin-fill,.break-btn .chev,.sort-btn,.sort-arrow,.fwd-cond-chev,.formula-chev{transition:none}
+        .dash-status.warn,.dash-status.bad,.dash-status.warn svg,.dash-status.bad svg,.suggest-btn.attention,#btnAdd.is-new,#btnAdd.is-new .new-badge,input.just-filled,#btnBagExport.recording .rec-dot{animation:none}
         #btnAdd.is-new{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
       }
     </style>
@@ -632,6 +710,10 @@
         <button type="button" class="tab" id="tabBtnPrice" role="tab" aria-selected="false" aria-controls="panelPrice">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8"/><path d="M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h.01M16 19h.01"/></svg>
           <span><span class="tt">POF 定價試算</span><span class="ts">進貨成本 → 售價 · 利潤</span></span>
+        </button>
+        <button type="button" class="tab" id="tabBtnBag" role="tab" aria-selected="false" aria-controls="panelBag">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span><span class="tt">POF 袋尺寸</span><span class="ts">產品長寬高 → 袋子尺寸 · 3D 模擬</span></span>
         </button>
       </div>
 
@@ -1172,11 +1254,84 @@
       </div>
       </div><!-- /panelPrice -->
 
+      <!-- ============ Panel: POF bag size ============ -->
+      <div id="panelBag" role="tabpanel" aria-labelledby="tabBtnBag" hidden>
+      <section class="card" aria-label="POF 袋尺寸計算">
+        <div class="sec-head"><span class="sec-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span><h2>產品尺寸 → 袋子尺寸</h2></div>
+        <p class="sub">輸入產品的長、寬、高（單位 mm），即時算出最合適的 POF 熱縮膜袋尺寸；選好方案後，下面有 3D 模擬可以看裝入和收縮的狀態。</p>
+        <div class="fields bag-fields">
+          <div class="field">
+            <label for="bagL">產品長度 L</label>
+            <div class="input-row"><input type="text" id="bagL" inputmode="decimal" step="1" min="0" value="500" /><span class="unit">mm</span></div>
+          </div>
+          <div class="field">
+            <label for="bagW">產品寬度 W</label>
+            <div class="input-row"><input type="text" id="bagW" inputmode="decimal" step="1" min="0" value="250" /><span class="unit">mm</span></div>
+          </div>
+          <div class="field">
+            <label for="bagH">產品高度／厚度 H</label>
+            <div class="input-row"><input type="text" id="bagH" inputmode="decimal" step="1" min="0" value="60" /><span class="unit">mm</span></div>
+          </div>
+        </div>
+        <div class="formula-box" id="bagFormulaBox">
+          <button type="button" class="formula-head" id="bagFormulaToggle" aria-expanded="false" aria-controls="bagFormulaBody">
+            <span>計算公式說明</span>
+            <svg class="formula-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="formula-body" id="bagFormulaBody" hidden>
+            <div class="frow"><span class="fk2">開口（短邊）＝ 寬 ＋ 高 ＋ 10mm</span><span class="fc" id="fOpenCalc">250 ＋ 60 ＋ 10 ＝ <b>320mm</b></span></div>
+            <div class="frow"><span class="fk2">長邊 ＝ 長 ＋ 高 × 2</span><span class="fc" id="fLenCalc">500 ＋ 60 × 2 ＝ <b>620mm</b></span></div>
+            <div class="frow"><span class="fk2">推薦尺寸：長邊額外 ＋20mm 以利操作</span><span class="fc" id="fRecCalc">620 ＋ 20 ＝ <b>640mm</b></span></div>
+          </div>
+        </div>
+        <div class="bag-plans">
+          <article class="plan-card" id="planStd" data-plan="standard" tabindex="0" role="button" aria-pressed="false" aria-label="選擇標準計算尺寸方案">
+            <div class="plan-top"><span class="plan-code">STANDARD</span><span class="plan-name">標準計算尺寸</span></div>
+            <div class="plan-dims" id="stdDims">開口 320mm × 長邊 620mm</div>
+            <p class="plan-desc">依公式剛好包覆，適合機器或熟手操作。</p>
+            <div class="plan-actions">
+              <button type="button" class="btn small" data-copy-plan="standard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>複製尺寸</button>
+              <button type="button" class="btn small alt2" data-price-plan="standard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>帶入定價</button>
+            </div>
+          </article>
+          <article class="plan-card selected" id="planRec" data-plan="recommended" tabindex="0" role="button" aria-pressed="true" aria-label="選擇 NOAHSHOP 推薦方案">
+            <div class="plan-top"><span class="plan-code">RECOMMENDED</span><span class="plan-name">NOAHSHOP 推薦</span><span class="plan-badge">推薦</span></div>
+            <div class="plan-dims" id="recDims">開口 320mm × 長邊 640mm</div>
+            <p class="plan-desc">長度額外增加 2cm，好裝入、容錯率高。</p>
+            <div class="plan-actions">
+              <button type="button" class="btn small" data-copy-plan="recommended"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>複製尺寸</button>
+              <button type="button" class="btn small alt2" data-price-plan="recommended"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>帶入定價</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="card" aria-label="3D 裝入模擬">
+        <div class="sec-head"><span class="sec-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.466 7.5C15.643 4.237 13.952 2 12 2 9.239 2 7 6.477 7 12s2.239 10 5 10c.342 0 .677-.069 1-.2"/><path d="m15.194 13.707 3.814 1.86-1.86 3.814"/><path d="M19 15.57c-1.804.885-4.274 1.43-7 1.43-5.523 0-10-2.239-10-5s4.477-5 10-5c4.838 0 8.873 1.718 9.8 4"/></svg></span><h2>3D 裝入模擬</h2></div>
+        <p class="sub">橘色實心的是產品、半透明黃框是 POF 袋（產品外框為虛線、袋子為實線）。按播放看產品從開口滑入、袋子再收縮包緊的過程；也可以拖動進度拉桿停在任何狀態，拖動畫面可以旋轉視角。</p>
+        <div class="stage" id="bagStage">
+          <div id="bagCanvasWrap"></div>
+          <div class="dim-label" id="lblOpen">開口 320 mm</div>
+          <div class="dim-label" id="lblLen">長邊 640 mm</div>
+          <div class="dim-label in" id="lblIn">產品由此裝入 →</div>
+          <div class="stage-fallback" id="bagFallback" hidden>3D 預覽需要載入 Three.js 函式庫，目前無法顯示；上方算出的袋子尺寸不受影響。</div>
+        </div>
+        <div class="bag-controls">
+          <button type="button" class="btn primary" id="btnBagPlay"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="m7 4.5 13 7.5-13 7.5z"/></svg><span>播放</span></button>
+          <button type="button" class="btn" id="btnBagReplay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span>重播</span></button>
+          <button type="button" class="btn" id="btnBagExport" aria-live="polite"><span class="rec-dot" aria-hidden="true"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg><span id="btnBagExportLabel">匯出 MP4</span></button>
+          <input type="range" id="bagProgress" min="0" max="1000" step="1" value="0" aria-label="模擬進度" />
+          <span class="bag-status" id="bagStatus">未裝入</span>
+        </div>
+      </section>
+      </div><!-- /panelBag -->
+
       <footer>已儲存的單價與集運站資料會存在這台裝置的瀏覽器裡，重新整理後仍在；換算表的匯入與修改、其他定價數字只在這次開啟有效，重新整理會回到預設值；換算表匯出的 CSV / JSON 可以直接再匯回來。</footer>
     </div>
 
     <div class="toast" id="toast" role="status"></div>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script>
       (function(){
         "use strict";
@@ -1294,17 +1449,19 @@
 
         /* ---------------- tabs ---------------- */
         function switchTab(which){
-          var conv = which === "conv";
-          $("panelConv").hidden = !conv;
-          $("panelPrice").hidden = conv;
-          $("tabBtnConv").classList.toggle("active", conv);
-          $("tabBtnPrice").classList.toggle("active", !conv);
-          $("tabBtnConv").setAttribute("aria-selected", conv ? "true" : "false");
-          $("tabBtnPrice").setAttribute("aria-selected", conv ? "false" : "true");
+          var tabs = {conv:["panelConv", "tabBtnConv"], price:["panelPrice", "tabBtnPrice"], bag:["panelBag", "tabBtnBag"]};
+          Object.keys(tabs).forEach(function(k){
+            var on = k === which;
+            $(tabs[k][0]).hidden = !on;
+            $(tabs[k][1]).classList.toggle("active", on);
+            $(tabs[k][1]).setAttribute("aria-selected", on ? "true" : "false");
+          });
           window.scrollTo({top: 0, behavior: "smooth"});
+          if (which === "bag") onBagTabShown();
         }
         $("tabBtnConv").addEventListener("click", function(){ switchTab("conv"); });
         $("tabBtnPrice").addEventListener("click", function(){ switchTab("price"); });
+        $("tabBtnBag").addEventListener("click", function(){ switchTab("bag"); });
 
         /* ================= conversion data ================= */
         var DEFAULT_ROWS = [
@@ -3720,12 +3877,629 @@
           applyRowToPricing(r);
         });
 
+        /* ================= POF 袋尺寸（產品長寬高 → 袋尺寸 + 3D 模擬） =================
+           公式照 NOAHSHOP POF 專業尺寸計算 v2.2（單位 mm）：
+           開口（短邊）＝ 寬 ＋ 高 ＋ 10mm；長邊 ＝ 長 ＋ 高 × 2；推薦尺寸長邊再 +20mm。 */
+        var REDUCED_MOTION = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+        var bagPlan = "recommended";
+        function fmtMm(v){ return isFinite(v) ? String(Math.round(v)) : "—"; }
+        function bagDims(){
+          var L = num($("bagL").value), W = num($("bagW").value), H = num($("bagH").value);
+          var valid = isFinite(L) && isFinite(W) && isFinite(H) && L > 0 && W > 0 && H > 0;
+          var opening = valid ? W + H + 10 : NaN;
+          var stdLen = valid ? L + H * 2 : NaN;
+          var recLen = valid ? stdLen + 20 : NaN;
+          return {L:L, W:W, H:H, valid:valid, opening:opening, stdLen:stdLen, recLen:recLen,
+                  len:(bagPlan === "recommended" ? recLen : stdLen)};
+        }
+        function renderBag(){
+          var d = bagDims();
+          $("fOpenCalc").innerHTML = esc(fmtMm(d.W)) + " ＋ " + esc(fmtMm(d.H)) + " ＋ 10 ＝ <b>" + esc(fmtMm(d.opening)) + "mm</b>";
+          $("fLenCalc").innerHTML = esc(fmtMm(d.L)) + " ＋ " + esc(fmtMm(d.H)) + " × 2 ＝ <b>" + esc(fmtMm(d.stdLen)) + "mm</b>";
+          $("fRecCalc").innerHTML = esc(fmtMm(d.stdLen)) + " ＋ 20 ＝ <b>" + esc(fmtMm(d.recLen)) + "mm</b>";
+          $("stdDims").textContent = "開口 " + fmtMm(d.opening) + "mm × 長邊 " + fmtMm(d.stdLen) + "mm";
+          $("recDims").textContent = "開口 " + fmtMm(d.opening) + "mm × 長邊 " + fmtMm(d.recLen) + "mm";
+          document.querySelectorAll(".plan-card").forEach(function(card){
+            var on = card.getAttribute("data-plan") === bagPlan;
+            card.classList.toggle("selected", on);
+            card.setAttribute("aria-pressed", on ? "true" : "false");
+          });
+          $("lblOpen").textContent = "開口 " + fmtMm(d.opening) + " mm";
+          $("lblLen").textContent = "長邊 " + fmtMm(d.len) + " mm";
+          B3.dims = d;
+          if (B3.ok && !$("panelBag").hidden) applyBagFrame();
+        }
+        ["bagL", "bagW", "bagH"].forEach(function(id){
+          $(id).addEventListener("input", renderBag);
+          $(id).addEventListener("blur", function(){ fmtTyped(this); });
+        });
+        function selectBagPlan(plan){ bagPlan = plan; renderBag(); }
+        /* 計算公式說明：預設收起，點標題列展開／收起（作法同集運站運送條件） */
+        function setBagFormulaOpen(open){
+          var toggle = $("bagFormulaToggle");
+          var body = $("bagFormulaBody");
+          var box = $("bagFormulaBox");
+          if (!toggle || !body) return;
+          body.hidden = !open;
+          toggle.setAttribute("aria-expanded", open ? "true" : "false");
+          if (box) box.classList.toggle("is-open", open);
+        }
+        var bagFormulaToggleEl = $("bagFormulaToggle");
+        if (bagFormulaToggleEl){
+          bagFormulaToggleEl.addEventListener("click", function(){
+            var isOpen = this.getAttribute("aria-expanded") === "true";
+            setBagFormulaOpen(!isOpen);
+          });
+        }
+        document.querySelectorAll(".plan-card").forEach(function(card){
+          card.addEventListener("click", function(){ selectBagPlan(card.getAttribute("data-plan")); });
+          card.addEventListener("keydown", function(e){
+            if (e.key === "Enter" || e.key === " "){ e.preventDefault(); selectBagPlan(card.getAttribute("data-plan")); }
+          });
+        });
+        function bagCopyText(plan){
+          var d = bagDims();
+          if (!d.valid) return null;
+          var len = plan === "recommended" ? d.recLen : d.stdLen;
+          return "POF袋：開口 " + fmtMm(d.opening) + "mm × 長邊 " + fmtMm(len) + "mm（" +
+                 (plan === "recommended" ? "NOAHSHOP推薦" : "標準計算尺寸") + "）";
+        }
+        document.querySelectorAll("[data-copy-plan]").forEach(function(btn){
+          btn.addEventListener("click", function(e){
+            e.stopPropagation();
+            var t = bagCopyText(btn.getAttribute("data-copy-plan"));
+            if (!t){ toast("先輸入有效的產品長寬高"); return; }
+            copyText(t, "已複製尺寸");
+          });
+        });
+        document.querySelectorAll("[data-price-plan]").forEach(function(btn){
+          btn.addEventListener("click", function(e){
+            e.stopPropagation();
+            var plan = btn.getAttribute("data-price-plan");
+            selectBagPlan(plan);
+            var d = bagDims();
+            if (!d.valid){ toast("先輸入有效的產品長寬高"); return; }
+            applyBagToPricing(d.opening, plan === "recommended" ? d.recLen : d.stdLen);
+          });
+        });
+
+        /* 袋尺寸 → 定價：開口 × 長邊（mm 換成 cm）當成袋子尺寸帶入；
+           定價資料庫／換算表有同尺寸就帶單價與單重，沒有就留空手動輸入（作法比照換算表帶入定價） */
+        function applyBagToPricing(openMm, lenMm){
+          var openCm = openMm / 10, lenCm = lenMm / 10;
+          var sizeStr = fmtDim(openCm) + "*" + fmtDim(lenCm);
+          var prod = findProduct(sizeStr);
+          if (prod){
+            P.size = prod.size;
+            P.rmbBase = prod.cost;
+            P.weight = prod.weight;
+            $("pWeight").value = String(prod.weight);
+            $("prodInfo").innerHTML = "由 POF 袋尺寸帶入 <b>" + esc(dispSize(prod.size)) + "</b>：單重 <b>" + esc(fmtDim(prod.weight)) + " g</b> · 進貨單價 <b>¥" + esc(fmtDim(prod.cost)) + "</b>";
+            setSrcTag("pRmbSrc", "auto", "由定價資料庫帶入（" + dispSize(prod.size) + "）");
+            setSrcTag("pWeightSrc", "auto", "由定價資料庫帶入（" + dispSize(prod.size) + "）");
+            if (applySavedPrice()){
+              $("prodInfo").innerHTML = "由 POF 袋尺寸帶入 <b>" + esc(dispSize(prod.size)) + "</b>：單重 <b>" + esc(fmtDim(prod.weight)) + " g</b> · 單價已帶入已儲存的 <b>¥" + esc(fmtPriceVal(savedFinalPrice(prod.size))) + "</b>（資料庫原價 ¥" + esc(fmtDim(prod.cost)) + "）";
+            }
+            flashInput($("pRmb"));
+            flashInput($("pWeight"));
+            syncSellQtyFromWeight();
+          } else {
+            var idx = findRow(openCm, lenCm);
+            var cc = idx >= 0 ? compute(rows[idx]) : null;
+            var hasSingle = !!(cc && isFinite(cc.single) && cc.single > 0);
+            P.size = sizeStr;
+            if (hasSingle){
+              P.weight = cc.single;
+              $("pWeight").value = String(parseFloat(cc.single.toFixed(4)));
+              $("prodInfo").innerHTML = "由 POF 袋尺寸帶入 <b>" + esc(fmtDim(openCm)) + " × " + esc(fmtDim(lenCm)) + "</b>：換算表有同尺寸，單張重量 <b>" + esc(fmt2(cc.single)) + " g</b> 已帶入；單價請手動輸入。";
+              setSrcTag("pWeightSrc", "auto", "由換算表帶入（" + dispSize(sizeStr) + "）");
+              setSrcTag("pRmbSrc", "none", "沒有價格，請手動輸入");
+              flashInput($("pWeight"));
+              syncSellQtyFromWeight();
+            } else {
+              $("prodInfo").innerHTML = "由 POF 袋尺寸帶入 <b>" + esc(fmtDim(openCm)) + " × " + esc(fmtDim(lenCm)) + "</b>：定價資料庫與換算表都沒有這個尺寸，單價與單張重量請手動輸入。";
+              setSrcTag("pRmbSrc", "none", "沒有價格，請手動輸入");
+              setSrcTag("pWeightSrc", "none", "單重請手動輸入");
+            }
+            if (applySavedPrice()){
+              $("prodInfo").innerHTML = "由 POF 袋尺寸帶入 <b>" + esc(fmtDim(openCm)) + " × " + esc(fmtDim(lenCm)) + "</b>：單價已帶入已儲存的 <b>¥" + esc(fmtPriceVal(savedFinalPrice(sizeStr))) + "</b>" +
+                (hasSingle ? "；單張重量 <b>" + esc(fmt2(cc.single)) + " g</b> 已由換算表帶入。" : "；單張重量請手動輸入。");
+            }
+          }
+          renderProductOptions();
+          renderPricing();
+          switchTab("price");
+          toast("已帶入定價試算：" + fmtDim(openCm) + " × " + fmtDim(lenCm) + " cm");
+        }
+
+        /* ---------------- 3D 裝入模擬（Three.js，深色舞台） ----------------
+           產品＝橘色實心長方體＋虛線外框；POF 袋＝半透明袋體＋黃色實線外框，開口在 +Z 前端。
+           進度 0–0.55：產品從開口滑入；0.55–1：袋子收縮包緊產品。比例依輸入與所選方案即時對應。 */
+        var B3 = {
+          ok:false, dims:null, progress:0, playing:false, raf:0, lastTs:0,
+          rotX:0.42, rotY:-0.62, dragging:false, lastX:0, lastY:0, lastInteract:0,
+          sliderActive:false, prodKey:"",
+          recording:false, recorder:null, recStream:null, recChunks:[],
+          recMime:"", recIsMp4:false, recFilename:"", recStopTimer:0,
+          recWatchTimer:0, recLastProgress:0, recLastAdvance:0, recStartTime:0
+        };
+        function lerp(a, b, t){ return a + (b - a) * t; }
+        function easeInOutCubic(x){ return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+        function easeOutCubic(x){ return 1 - Math.pow(1 - x, 3); }
+        function onBagTabShown(){
+          initBag3D();
+          if (B3.ok){
+            resizeBag3D();
+            applyBagFrame();
+            startBagLoop();
+          }
+        }
+        function makeDimLine(){
+          var geo = new THREE.BufferGeometry();
+          geo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(18), 3));
+          var line = new THREE.LineSegments(geo, new THREE.LineBasicMaterial({color:0xf5c542, transparent:true, opacity:0.95}));
+          line.frustumCulled = false;
+          line.renderOrder = 4;
+          return line;
+        }
+        function setDimLine(line, pts){
+          var a = line.geometry.getAttribute("position");
+          for (var i = 0; i < 6; i++) a.setXYZ(i, pts[i][0], pts[i][1], pts[i][2]);
+          a.needsUpdate = true;
+        }
+        function initBag3D(){
+          if (B3.ok) return;
+          var wrap = $("bagCanvasWrap");
+          if (!window.THREE){
+            $("bagFallback").hidden = false;
+            return;
+          }
+          if (!wrap.clientWidth || !wrap.clientHeight) return;
+          var renderer, scene, camera;
+          try {
+            renderer = new THREE.WebGLRenderer({antialias:true});
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+            renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+            wrap.appendChild(renderer.domElement);
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x182420);
+            camera = new THREE.PerspectiveCamera(38, wrap.clientWidth / wrap.clientHeight, 0.1, 100);
+            camera.position.set(6.6, 4.8, 7.6);
+            camera.lookAt(0, 0.85, 0);
+            scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+            var dl = new THREE.DirectionalLight(0xfff1d6, 0.95);
+            dl.position.set(4, 7, 3);
+            scene.add(dl);
+            var dl2 = new THREE.DirectionalLight(0xa8d4f0, 0.35);
+            dl2.position.set(-5, 3, -4);
+            scene.add(dl2);
+            /* 不畫任何實體地面／圓盤／格線：舞台只留乾淨的深色底（scene.background），
+               模型下方只放一張放射漸層的柔和陰影貼圖托住視覺，陰影不遮擋模型，
+               旋轉時產品與袋子的底部邊緣完整可見、不會看起來沉下去。 */
+            var shadowCanvas = document.createElement("canvas");
+            shadowCanvas.width = 256; shadowCanvas.height = 256;
+            var sctx = shadowCanvas.getContext("2d");
+            var sgrad = sctx.createRadialGradient(128, 128, 8, 128, 128, 128);
+            sgrad.addColorStop(0, "rgba(0,0,0,0.40)");
+            sgrad.addColorStop(0.55, "rgba(0,0,0,0.16)");
+            sgrad.addColorStop(1, "rgba(0,0,0,0)");
+            sctx.fillStyle = sgrad;
+            sctx.fillRect(0, 0, 256, 256);
+            var shadow = new THREE.Mesh(
+              new THREE.PlaneGeometry(5.6, 8.2),
+              new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(shadowCanvas), transparent:true, depthWrite:false})
+            );
+            shadow.rotation.x = -Math.PI / 2;
+            shadow.position.y = -0.62;
+            shadow.renderOrder = 0;
+            scene.add(shadow);
+          } catch(e){
+            $("bagFallback").hidden = false;
+            return;
+          }
+          var model = new THREE.Group();
+          /* 模型整體抬高、浮在舞台中央，下方留空只靠柔和陰影托住 */
+          model.position.y = 0.8;
+          scene.add(model);
+          var prod = new THREE.Mesh(
+            new THREE.BoxGeometry(1, 1, 1),
+            new THREE.MeshStandardMaterial({color:0xd97c2e, roughness:0.55, metalness:0.05})
+          );
+          var prodEdges = new THREE.LineSegments(
+            new THREE.EdgesGeometry(prod.geometry),
+            new THREE.LineDashedMaterial({color:0xffcf87, dashSize:0.09, gapSize:0.06})
+          );
+          prod.add(prodEdges);
+          model.add(prod);
+          var bagGroup = new THREE.Group();
+          var bagMesh = new THREE.Mesh(
+            new THREE.BoxGeometry(1, 1, 1),
+            new THREE.MeshPhongMaterial({color:0xffe9a8, transparent:true, opacity:0.2, side:THREE.DoubleSide, depthWrite:false, shininess:90})
+          );
+          bagMesh.renderOrder = 2;
+          var bagEdges = new THREE.LineSegments(
+            new THREE.EdgesGeometry(bagMesh.geometry),
+            new THREE.LineBasicMaterial({color:0xf5c542})
+          );
+          bagEdges.renderOrder = 3;
+          var rim = new THREE.LineLoop(
+            new THREE.BufferGeometry().setFromPoints([
+              new THREE.Vector3(-0.5, -0.5, 0.5), new THREE.Vector3(0.5, -0.5, 0.5),
+              new THREE.Vector3(0.5, 0.5, 0.5), new THREE.Vector3(-0.5, 0.5, 0.5)
+            ]),
+            new THREE.LineBasicMaterial({color:0xffdf6b})
+          );
+          rim.renderOrder = 3;
+          bagGroup.add(bagMesh);
+          bagGroup.add(bagEdges);
+          bagGroup.add(rim);
+          model.add(bagGroup);
+          var lineOpen = makeDimLine();
+          var lineLen = makeDimLine();
+          model.add(lineOpen);
+          model.add(lineLen);
+          var aOpen = new THREE.Object3D();
+          var aLen = new THREE.Object3D();
+          var aIn = new THREE.Object3D();
+          model.add(aOpen);
+          model.add(aLen);
+          model.add(aIn);
+          B3.renderer = renderer; B3.scene = scene; B3.camera = camera; B3.shadow = shadow;
+          B3.model = model; B3.prod = prod; B3.prodEdges = prodEdges;
+          B3.bagGroup = bagGroup; B3.bagMesh = bagMesh;
+          B3.lineOpen = lineOpen; B3.lineLen = lineLen;
+          B3.aOpen = aOpen; B3.aLen = aLen; B3.aIn = aIn;
+          B3.ok = true;
+          B3.prodKey = "";
+          var cv = renderer.domElement;
+          cv.addEventListener("pointerdown", function(e){
+            B3.dragging = true;
+            B3.lastX = e.clientX; B3.lastY = e.clientY;
+            B3.lastInteract = performance.now();
+            try { cv.setPointerCapture(e.pointerId); } catch(err){}
+          });
+          cv.addEventListener("pointermove", function(e){
+            if (!B3.dragging) return;
+            B3.rotY += (e.clientX - B3.lastX) * 0.0055;
+            B3.rotX = Math.min(1.25, Math.max(0.08, B3.rotX + (e.clientY - B3.lastY) * 0.004));
+            B3.lastX = e.clientX; B3.lastY = e.clientY;
+            B3.lastInteract = performance.now();
+          });
+          function endDrag(){ B3.dragging = false; B3.lastInteract = performance.now(); }
+          cv.addEventListener("pointerup", endDrag);
+          cv.addEventListener("pointercancel", endDrag);
+        }
+        function resizeBag3D(){
+          if (!B3.ok) return;
+          var wrap = $("bagCanvasWrap");
+          if (!wrap.clientWidth || !wrap.clientHeight) return;
+          B3.renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+          B3.camera.aspect = wrap.clientWidth / wrap.clientHeight;
+          B3.camera.updateProjectionMatrix();
+        }
+        window.addEventListener("resize", resizeBag3D);
+        function bag3dSetProduct(d){
+          var key = d.L + "|" + d.W + "|" + d.H;
+          if (B3.prodKey === key) return;
+          B3.prodKey = key;
+          var u = 0.01;
+          var geo = new THREE.BoxGeometry(d.W * u, d.H * u, d.L * u);
+          B3.prod.geometry.dispose();
+          B3.prod.geometry = geo;
+          var eg = new THREE.EdgesGeometry(geo);
+          B3.prodEdges.geometry.dispose();
+          B3.prodEdges.geometry = eg;
+          B3.prodEdges.computeLineDistances();
+        }
+        function placeBagLabel(el, obj){
+          var wrap = $("bagCanvasWrap");
+          var v = new THREE.Vector3();
+          obj.getWorldPosition(v);
+          v.project(B3.camera);
+          el.style.left = ((v.x * 0.5 + 0.5) * wrap.clientWidth) + "px";
+          el.style.top = ((-v.y * 0.5 + 0.5) * wrap.clientHeight) + "px";
+          el.style.opacity = v.z < 1 ? "1" : "0";
+        }
+        function bagPhase(){
+          return {
+            slide: Math.min(B3.progress / 0.55, 1),
+            shrink: Math.min(Math.max((B3.progress - 0.55) / 0.45, 0), 1)
+          };
+        }
+        function bagStatusText(){
+          if (B3.progress <= 0) return "未裝入";
+          var ph = bagPhase();
+          if (ph.slide < 1) return "裝入中…";
+          if (ph.shrink <= 0) return "已裝入";
+          if (ph.shrink < 1) return "收縮中…";
+          return "收縮完成";
+        }
+        function applyBagFrame(){
+          if (!B3.ok) return;
+          var d = B3.dims;
+          if (!d || !d.valid){
+            B3.model.visible = false;
+            if (B3.shadow) B3.shadow.visible = false;
+            B3.renderer.render(B3.scene, B3.camera);
+            return;
+          }
+          B3.model.visible = true;
+          if (B3.shadow) B3.shadow.visible = true;
+          bag3dSetProduct(d);
+          var u = 0.01;
+          var ph = bagPhase();
+          var se = easeInOutCubic(ph.slide);
+          var ke = easeOutCubic(ph.shrink);
+          var bagW = lerp(d.opening, d.W + 12, ke);
+          var bagH = lerp(d.H * 1.45, d.H + 12, ke);
+          var bagL = lerp(d.len, d.L + 20, ke);
+          B3.bagGroup.scale.set(bagW * u, bagH * u, bagL * u);
+          B3.bagGroup.position.y = bagH * u / 2;
+          B3.bagMesh.material.opacity = lerp(0.2, 0.38, ke);
+          var zStart = (d.len / 2 + d.L / 2 + 90) * u;
+          B3.prod.position.set(0, d.H * u / 2, lerp(zStart, 0, se));
+          var extent = Math.max(d.opening, d.len, d.len / 2 + d.L + 90);
+          B3.model.scale.setScalar(5.6 / (extent * u));
+          B3.model.rotation.set(B3.rotX, B3.rotY, 0);
+          var hw = bagW * u / 2, topY = bagH * u + 0.32, frontZ = bagL * u / 2;
+          setDimLine(B3.lineOpen, [
+            [-hw, topY, frontZ], [hw, topY, frontZ],
+            [-hw, topY - 0.16, frontZ], [-hw, topY + 0.16, frontZ],
+            [hw, topY - 0.16, frontZ], [hw, topY + 0.16, frontZ]
+          ]);
+          var lx = hw + 0.38, hl = bagL * u / 2;
+          setDimLine(B3.lineLen, [
+            [lx, 0.05, -hl], [lx, 0.05, hl],
+            [lx - 0.16, 0.05, -hl], [lx + 0.16, 0.05, -hl],
+            [lx - 0.16, 0.05, hl], [lx + 0.16, 0.05, hl]
+          ]);
+          B3.aOpen.position.set(0, bagH * u + 0.8, frontZ);
+          B3.aLen.position.set(hw + 1.0, bagH * u * 0.5, 0);
+          B3.aIn.position.set(-hw - 1.05, bagH * u * 0.55, frontZ + 0.1);
+          B3.renderer.render(B3.scene, B3.camera);
+          placeBagLabel($("lblOpen"), B3.aOpen);
+          placeBagLabel($("lblLen"), B3.aLen);
+          placeBagLabel($("lblIn"), B3.aIn);
+          $("bagStatus").textContent = bagStatusText();
+          if (!B3.sliderActive) $("bagProgress").value = String(Math.round(B3.progress * 1000));
+        }
+        function startBagLoop(){
+          if (B3.raf) return;
+          B3.lastTs = 0;
+          B3.raf = requestAnimationFrame(bagLoop);
+        }
+        function bagLoop(ts){
+          if ($("panelBag").hidden){ B3.raf = 0; return; }
+          var dt = B3.lastTs ? Math.min(ts - B3.lastTs, 100) : 16;
+          B3.lastTs = ts;
+          if (B3.playing){
+            B3.progress = Math.min(B3.progress + dt / 5200, 1);
+            if (B3.progress >= 1){
+              B3.playing = false; syncBagPlayBtn();
+              if (B3.recording) scheduleBagRecStop();
+            }
+          }
+          if (!REDUCED_MOTION && !B3.dragging && performance.now() - B3.lastInteract > 2600){
+            B3.rotY += dt * 0.00005;
+          }
+          applyBagFrame();
+          B3.raf = requestAnimationFrame(bagLoop);
+        }
+        var ICON_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="m7 4.5 13 7.5-13 7.5z"/></svg>';
+        var ICON_PAUSE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M8.5 5v14M15.5 5v14"/></svg>';
+        function syncBagPlayBtn(){
+          $("btnBagPlay").innerHTML = B3.playing ? ICON_PAUSE + "<span>暫停</span>" : ICON_PLAY + "<span>播放</span>";
+        }
+        $("btnBagPlay").addEventListener("click", function(){
+          if (!B3.ok){ toast("3D 預覽尚未就緒"); return; }
+          if (B3.recording) return;
+          if (B3.playing){
+            B3.playing = false;
+          } else {
+            if (B3.progress >= 1) B3.progress = 0;
+            B3.playing = true;
+            startBagLoop();
+          }
+          syncBagPlayBtn();
+        });
+        $("btnBagReplay").addEventListener("click", function(){
+          if (!B3.ok){ toast("3D 預覽尚未就緒"); return; }
+          if (B3.recording) return;
+          B3.progress = 0;
+          B3.playing = true;
+          syncBagPlayBtn();
+          startBagLoop();
+          applyBagFrame();
+        });
+        $("bagProgress").addEventListener("input", function(){
+          if (B3.recording) return;
+          B3.sliderActive = true;
+          B3.playing = false;
+          syncBagPlayBtn();
+          B3.progress = (num(this.value) || 0) / 1000;
+          applyBagFrame();
+        });
+        $("bagProgress").addEventListener("change", function(){ B3.sliderActive = false; });
+
+        /* ---------------- 匯出影片（captureStream + MediaRecorder，瀏覽器內建錄製） ----------------
+           錄的是 WebGL 畫布本身（產品、袋子、舞台）；HTML 尺寸標籤與按鈕是 DOM 元素，不會進影片。
+           mimeType 依序挑第一個支援的：MP4 (avc1) → MP4 → WebM (vp9) → WebM；
+           瀏覽器只支援 WebM 時，檔名與提示改成 .webm 並說明不支援 MP4 錄製。 */
+        var BAG_MIME_CANDIDATES = [
+          "video/mp4;codecs=avc1.42E01E",
+          "video/mp4",
+          "video/webm;codecs=vp9",
+          "video/webm"
+        ];
+        function pickBagMime(){
+          if (typeof MediaRecorder === "undefined" || typeof MediaRecorder.isTypeSupported !== "function") return "";
+          for (var i = 0; i < BAG_MIME_CANDIDATES.length; i++){
+            try { if (MediaRecorder.isTypeSupported(BAG_MIME_CANDIDATES[i])) return BAG_MIME_CANDIDATES[i]; }
+            catch(e){ /* 某些瀏覽器對未知 mime 會丟例外，跳過即可 */ }
+          }
+          return "";
+        }
+        function bagExportCanvas(){
+          if (!B3.ok || !B3.renderer || !B3.renderer.domElement) return null;
+          var cv = B3.renderer.domElement;
+          if (typeof cv.captureStream !== "function") return null;
+          return cv;
+        }
+        function setBagRecUi(recording){
+          var btn = $("btnBagExport");
+          btn.disabled = recording;
+          btn.classList.toggle("recording", recording);
+          $("btnBagExportLabel").textContent = recording ? "錄製中…" : "匯出 MP4";
+          $("btnBagPlay").disabled = recording;
+          $("btnBagReplay").disabled = recording;
+          $("bagProgress").disabled = recording;
+        }
+        function cleanupBagRec(){
+          if (B3.recStopTimer){ clearTimeout(B3.recStopTimer); B3.recStopTimer = 0; }
+          if (B3.recWatchTimer){ clearInterval(B3.recWatchTimer); B3.recWatchTimer = 0; }
+          if (B3.recStream){
+            try { B3.recStream.getTracks().forEach(function(t){ t.stop(); }); } catch(e){}
+            B3.recStream = null;
+          }
+          B3.recorder = null;
+          B3.recording = false;
+          setBagRecUi(false);
+        }
+        function scheduleBagRecStop(){
+          if (!B3.recording || B3.recStopTimer) return;
+          /* 停在完成畫面多錄約 0.35 秒，讓收縮完成的狀態在影片結尾看得清楚 */
+          B3.recStopTimer = setTimeout(function(){
+            B3.recStopTimer = 0;
+            stopBagRecording();
+          }, 350);
+        }
+        function stopBagRecording(){
+          if (B3.recorder && B3.recorder.state !== "inactive"){
+            try { B3.recorder.stop(); return; } catch(e){}
+          }
+          cleanupBagRec();
+        }
+        function downloadBagVideo(){
+          var mimeBase = B3.recMime.split(";")[0] || (B3.recIsMp4 ? "video/mp4" : "video/webm");
+          var blob = new Blob(B3.recChunks, {type: mimeBase});
+          var filename = B3.recFilename;
+          var isMp4 = B3.recIsMp4;
+          cleanupBagRec();
+          if (!blob.size){ toast("匯出失敗，請再試一次"); return; }
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+          if (isMp4){
+            toast("已匯出 MP4");
+          } else {
+            toast("此瀏覽器不支援 MP4 錄製，已存為 WebM");
+          }
+        }
+        $("btnBagExport").addEventListener("click", function(){
+          if (B3.recording) return;
+          var cv = bagExportCanvas();
+          if (!cv || typeof MediaRecorder === "undefined"){
+            toast("此瀏覽器不支援匯出影片");
+            return;
+          }
+          var mime = pickBagMime();
+          if (!mime){
+            toast("此瀏覽器不支援匯出影片");
+            return;
+          }
+          var d = bagDims();
+          if (!d.valid){
+            toast("先輸入有效的產品長寬高");
+            return;
+          }
+          var isMp4 = mime.indexOf("video/mp4") === 0;
+          var stream;
+          try {
+            stream = cv.captureStream(30);
+          } catch(e){
+            toast("此瀏覽器不支援匯出影片");
+            return;
+          }
+          if (!stream){
+            toast("此瀏覽器不支援匯出影片");
+            return;
+          }
+          var recorder;
+          try {
+            recorder = new MediaRecorder(stream, {mimeType: mime, videoBitsPerSecond: 2500000});
+          } catch(e){
+            try { recorder = new MediaRecorder(stream); }
+            catch(e2){
+              try { stream.getTracks().forEach(function(t){ t.stop(); }); } catch(e3){}
+              toast("此瀏覽器不支援匯出影片");
+              return;
+            }
+            /* 無 mime 建構成功時，以 recorder 實際格式決定副檔名 */
+            mime = recorder.mimeType || mime;
+            isMp4 = mime.indexOf("video/mp4") === 0;
+          }
+          B3.recorder = recorder;
+          B3.recStream = stream;
+          B3.recChunks = [];
+          B3.recMime = (recorder.mimeType || mime);
+          B3.recIsMp4 = isMp4;
+          B3.recFilename = "POF袋模擬_開口" + fmtMm(d.opening) + "mm_長邊" + fmtMm(d.len) + "mm." + (isMp4 ? "mp4" : "webm");
+          recorder.ondataavailable = function(ev){
+            if (ev.data && ev.data.size) B3.recChunks.push(ev.data);
+          };
+          recorder.onstop = function(){ downloadBagVideo(); };
+          recorder.onerror = function(){
+            cleanupBagRec();
+            toast("匯出失敗，請再試一次");
+          };
+          /* 進度歸零 → 開始錄製 → 完整播放一次；播完由 bagLoop 觸發 scheduleBagRecStop */
+          B3.progress = 0;
+          B3.playing = false;
+          B3.recording = true;
+          setBagRecUi(true);
+          applyBagFrame();
+          try {
+            recorder.start(200);
+          } catch(e){
+            cleanupBagRec();
+            toast("此瀏覽器不支援匯出影片");
+            return;
+          }
+          B3.playing = true;
+          syncBagPlayBtn();
+          startBagLoop();
+          applyBagFrame();
+          /* 保底看門狗：正常情況動畫約 5.2 秒播完就自動停錄；只有進度卡住不動
+             （例如中途切離分頁、RAF 停了）超過 5 秒，或總長超過 60 秒，才強制停錄，
+             避免慢速裝置上動畫還沒播完就被截斷，也避免按鈕卡在錄製中。 */
+          B3.recStartTime = performance.now();
+          B3.recLastProgress = 0;
+          B3.recLastAdvance = B3.recStartTime;
+          B3.recWatchTimer = setInterval(function(){
+            if (!B3.recording){ clearInterval(B3.recWatchTimer); B3.recWatchTimer = 0; return; }
+            var now = performance.now();
+            if (B3.progress > B3.recLastProgress + 0.0005){
+              B3.recLastProgress = B3.progress;
+              B3.recLastAdvance = now;
+            }
+            if (now - B3.recLastAdvance > 5000 || now - B3.recStartTime > 60000){
+              stopBagRecording();
+            }
+          }, 500);
+        });
+
         /* ---------------- init ---------------- */
         renderTable();
         renderProductOptions();
         renderForwarders();
         syncSellQtyFromWeight();
         renderPricing();
+        renderBag();
       })();
     </script>
   </body>
