@@ -1308,7 +1308,7 @@
 
       <section class="card" aria-label="3D 裝入模擬">
         <div class="sec-head"><span class="sec-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.466 7.5C15.643 4.237 13.952 2 12 2 9.239 2 7 6.477 7 12s2.239 10 5 10c.342 0 .677-.069 1-.2"/><path d="m15.194 13.707 3.814 1.86-1.86 3.814"/><path d="M19 15.57c-1.804.885-4.274 1.43-7 1.43-5.523 0-10-2.239-10-5s4.477-5 10-5c4.838 0 8.873 1.718 9.8 4"/></svg></span><h2>3D 裝入模擬</h2></div>
-        <p class="sub">橘色實心的是產品、黃框是 POF 袋（產品外框為虛線、袋子為實線）。空袋是扁的，只有邊線、底部是一條線；按播放看產品從開口滑入線框，袋子被撐開後再收縮包緊、底部變成面；也可以拖動進度拉桿停在任何狀態，拖動畫面可以旋轉視角。</p>
+        <p class="sub">橘色實心的是產品、黃框是 POF 袋（產品外框為虛線、袋子為實線）。空袋是扁平的一片，只有邊線、底部是一條線、沒有底面；按播放看產品從開口滑入、把扁袋撐開，再收縮包緊、底部這時才變成面；也可以拖動進度拉桿停在任何狀態，拖動畫面可以旋轉視角。</p>
         <div class="stage" id="bagStage">
           <div id="bagCanvasWrap"></div>
           <div class="stage-fallback" id="bagFallback" hidden>3D 預覽需要載入 Three.js 函式庫，目前無法顯示；上方算出的袋子尺寸不受影響。</div>
@@ -4010,7 +4010,9 @@
 
         /* ---------------- 3D 裝入模擬（Three.js，深色舞台） ----------------
            產品＝橘色實心長方體＋虛線外框；POF 袋＝黃色實線外框＋半透明填充面，開口在 +Z 前端。
-           空袋扁平無體積：填充面只在收縮階段淡入，未裝入／裝入中只有邊線框（底部是線不是面）。
+           空袋是真正扁平的一片（高度僅約 3mm）：未裝入時上下邊線貼合、底部只是一條線、沒有底面；
+           產品滑入時袋子被撐開長高，填充面只在收縮階段淡入貼住產品（底部這時才變成面）。
+           舞台下方不放任何平面（無地面、無陰影貼圖），避免被誤看成袋子的底面。
            進度 0–0.55：產品從開口滑入；0.55–1：袋子收縮包緊產品。比例依輸入與所選方案即時對應。 */
         var B3 = {
           ok:false, dims:null, progress:0, playing:false, raf:0, lastTs:0,
@@ -4134,32 +4136,16 @@
             var dl2 = new THREE.DirectionalLight(0xa8d4f0, 0.35);
             dl2.position.set(-5, 3, -4);
             scene.add(dl2);
-            /* 不畫任何實體地面／圓盤／格線：舞台只留乾淨的深色底（scene.background），
-               模型下方只放一張放射漸層的柔和陰影貼圖托住視覺，陰影不遮擋模型，
+            /* 不畫任何地面／圓盤／格線／陰影平面：舞台只留乾淨的深色底（scene.background），
+               模型下方完全沒有任何平面，袋子底部不會被誤看成一個面，
                旋轉時產品與袋子的底部邊緣完整可見、不會看起來沉下去。 */
-            var shadowCanvas = document.createElement("canvas");
-            shadowCanvas.width = 256; shadowCanvas.height = 256;
-            var sctx = shadowCanvas.getContext("2d");
-            var sgrad = sctx.createRadialGradient(128, 128, 8, 128, 128, 128);
-            sgrad.addColorStop(0, "rgba(0,0,0,0.40)");
-            sgrad.addColorStop(0.55, "rgba(0,0,0,0.16)");
-            sgrad.addColorStop(1, "rgba(0,0,0,0)");
-            sctx.fillStyle = sgrad;
-            sctx.fillRect(0, 0, 256, 256);
-            var shadow = new THREE.Mesh(
-              new THREE.PlaneGeometry(5.6, 8.2),
-              new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(shadowCanvas), transparent:true, depthWrite:false})
-            );
-            shadow.rotation.x = -Math.PI / 2;
-            shadow.position.y = -0.62;
-            shadow.renderOrder = 0;
-            scene.add(shadow);
+            var shadow = null;
           } catch(e){
             $("bagFallback").hidden = false;
             return;
           }
           var model = new THREE.Group();
-          /* 模型整體抬高、浮在舞台中央，下方留空只靠柔和陰影托住 */
+          /* 模型整體抬高、浮在舞台中央，下方完全留空、沒有任何平面 */
           model.position.y = 0.8;
           scene.add(model);
           var prod = new THREE.Mesh(
@@ -4315,12 +4301,17 @@
           var se = easeInOutCubic(ph.slide);
           var ke = easeOutCubic(ph.shrink);
           var bagW = lerp(d.opening, d.W + 12, ke);
-          var bagH = lerp(d.H * 1.45, d.H + 12, ke);
+          /* 空袋是真正扁平的一片：高度只有約 3mm（膜厚），上下邊線幾乎貼合，
+             底部就是一條線、沒有底面矩形。產品滑入時袋子被撐開（oe 隨 slide 快速長高），
+             完全裝入時高度到 H×1.45；收縮階段再收緊到 H+12。 */
+          var oe = easeOutCubic(ph.slide);
+          var openH = lerp(3, d.H * 1.45, oe);
+          var bagH = lerp(openH, d.H + 12, ke);
           var bagL = lerp(d.len, d.L + 20, ke);
           B3.bagGroup.scale.set(bagW * u, bagH * u, bagL * u);
           B3.bagGroup.position.y = bagH * u / 2;
-          /* 空袋是扁的：填充面在未裝入／裝入中（shrink=0）完全透明，只剩黃色邊線框、底部是一條線；
-             收縮階段才從 0 平滑淡入到收縮完成的 0.38，袋子被產品撐開、底部變成面。 */
+          /* 填充面在未裝入／裝入中（shrink=0）完全透明，只剩黃色邊線；
+             收縮階段才從 0 平滑淡入到收縮完成的 0.38，袋面包緊產品、底部變成面。 */
           B3.bagMesh.material.opacity = lerp(0, 0.38, ke);
           var zStart = (d.len / 2 + d.L / 2 + 90) * u;
           B3.prod.position.set(0, d.H * u / 2, lerp(zStart, 0, se));
