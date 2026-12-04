@@ -4274,12 +4274,21 @@
           B3.prodEdges.computeLineDistances();
         }
         function bagPhase(){
-          return {
-            slide: Math.min(B3.progress / 0.55, 1),
-            shrink: Math.min(Math.max((B3.progress - 0.55) / 0.45, 0), 1)
-          };
+          var p = B3.progress;
+          /* 浮點誤差修正：progress=1 時 (1-0.55)/0.45 在 JS 會算出 0.9999999999999999，
+             若直接用 shrink<1 判斷，永遠不會到 1，狀態會卡在「收縮中…」。
+             進度到達終點（或極接近）時直接視為 slide=1、shrink=1。 */
+          if (p >= 0.999999) return { slide: 1, shrink: 1 };
+          if (p <= 0) return { slide: 0, shrink: 0 };
+          var slide = Math.min(p / 0.55, 1);
+          var shrink = Math.min(Math.max((p - 0.55) / 0.45, 0), 1);
+          if (slide > 0.999999) slide = 1;
+          if (shrink > 0.999999) shrink = 1;
+          if (shrink < 0.000001) shrink = 0;
+          return { slide: slide, shrink: shrink };
         }
         function bagStatusText(){
+          if (B3.progress >= 0.999999) return "收縮完成";
           if (B3.progress <= 0) return "未裝入";
           var ph = bagPhase();
           if (ph.slide < 1) return "裝入中…";
