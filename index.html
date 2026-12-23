@@ -4,8 +4,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
-    <link rel="icon" href="data:," />
-    <title>POF 熱縮膜內部作業台</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%2314684a%27%2F%3E%3Cpath%20d%3D%27M21%2025h22l-2%2022.2A4.5%204.5%200%200%201%2036.5%2051h-9A4.5%204.5%200%200%201%2023%2047.2Z%27%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%275%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cpath%20d%3D%27M26.5%2025v-2.5a5.5%205.5%200%200%201%2011%200V25%27%20fill%3D%27none%27%20stroke%3D%27%23f5c542%27%20stroke-width%3D%275%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E" />
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%2314684a%27%2F%3E%3Cpath%20d%3D%27M21%2025h22l-2%2022.2A4.5%204.5%200%200%201%2036.5%2051h-9A4.5%204.5%200%200%201%2023%2047.2Z%27%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%275%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cpath%20d%3D%27M26.5%2025v-2.5a5.5%205.5%200%200%201%2011%200V25%27%20fill%3D%27none%27%20stroke%3D%27%23f5c542%27%20stroke-width%3D%275%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E" />
+    <meta name="theme-color" content="#14684a" />
+    <meta name="apple-mobile-web-app-title" content="尺寸換算・POF定價" />
+    <title>尺寸換算・POF定價</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet" />
@@ -669,16 +672,59 @@
       #btnBagExport.recording .rec-dot{display:inline-block}
       #btnBagExport.recording svg{display:none}
       @media (max-width:560px){
-        .tab{padding:9px 6px;gap:6px}
-        .tab svg{width:19px;height:19px}
+        .tab{padding:8px 4px;gap:3px;flex-direction:column;justify-content:center;text-align:center;min-height:58px}
+        .tab svg{width:20px;height:20px}
         .tab .tt{font-size:14px}
       }
-      @media (max-width:480px){.tab svg{display:none}}
       @media (prefers-reduced-motion: reduce){.plan-card{transition:none}}
       footer{color:var(--muted);font-size:13px;text-align:center;margin-top:8px}
+
+      /* ---------- UI/UX：步驟引導、空狀態、觸控與鍵盤焦點 ---------- */
+      .guide{
+        list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:7px 10px;
+        background:var(--surface);border:1px solid var(--line);border-radius:12px;
+        box-shadow:var(--shadow);padding:10px 14px;margin:0 0 16px;
+      }
+      .guide li{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;color:var(--ink)}
+      .guide .g-num{
+        width:22px;height:22px;flex:none;border-radius:50%;background:var(--ink);color:var(--surface);
+        display:inline-flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:900;
+      }
+      .guide .g-arrow{color:var(--muted);font-weight:900}
+      .pick-info.is-empty{
+        border:1.5px dashed var(--muted);border-radius:10px;background:var(--surface);
+        padding:10px 12px;color:var(--ink);font-weight:700;font-size:13.5px;line-height:1.6;
+      }
+      .tab{min-height:54px}
+      .btn{min-height:44px;justify-content:center}
+      .btn.small{min-height:38px}
+      .seg button{min-height:40px}
+      .ship-btn{min-height:54px}
+      .theme-btn{min-height:36px}
+      .sort-btn{min-height:40px}
+      .tier{min-height:48px}
+      .break-btn,.fwd-cond-head,.formula-head{min-height:44px}
+      .dash-copy{min-height:48px}
+      .suggest-btn{min-height:48px}
+      input[type="number"],input[type="text"],select{min-height:44px}
+      .quick-del{width:32px;height:32px;top:4px;right:4px}
+      .quick-del svg{width:15px;height:15px}
+      .quick .qs{padding-right:30px}
+      button:focus-visible,a:focus-visible,[tabindex]:focus-visible,label.btn:focus-visible{
+        outline:3px solid var(--accent);outline-offset:2px;
+      }
+      input:focus-visible,select:focus-visible,textarea:focus-visible{
+        outline:3px solid var(--accent);outline-offset:1px;border-color:var(--accent);
+      }
+      .dash :focus-visible{outline-color:#ffffff}
+      @media (max-width:560px){
+        .btn.small,.seg button,.theme-btn,.sort-btn{min-height:44px}
+        .guide{gap:6px 8px;padding:9px 11px}
+        .guide li{font-size:13px}
+      }
       /* toast */
       .toast{
-        position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,80px);
+        position:fixed;left:50%;bottom:calc(20px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));transform:translate(-50%,80px);
         background:var(--ink);color:var(--bg);font-size:14.5px;font-weight:700;
         padding:11px 20px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.3);
         opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:50;max-width:92vw;text-align:center;
@@ -699,7 +745,7 @@
           <p class="lede">尺寸換算和定價試算放在一起：先秤重算出一包幾張，再接著算成本、售價和利潤，同尺寸資料兩邊互相帶入。</p>
         </div>
         <div class="theme-box">
-          <div class="tl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>佈景主題</div>
+          <div class="tl"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>佈景主題</div>
           <div class="theme-btns" role="group" aria-label="佈景主題配色">
             <button type="button" class="theme-btn" data-theme-set="forest" aria-pressed="true"><span class="dot" style="background:#14684a"></span><span class="dot dot2" style="background:#b7791f"></span>翠綠</button>
             <button type="button" class="theme-btn" data-theme-set="ocean" aria-pressed="false"><span class="dot" style="background:#0f6396"></span><span class="dot dot2" style="background:#c25e3e"></span>海洋</button>
@@ -708,33 +754,34 @@
         </div>
       </div>
       <div class="chips">
-        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>內部人員使用</span>
-        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5 17.5 17.5"/><path d="m21 21-1-1"/><path d="m3 3 1 1"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/></svg>一包 <b>500g</b></span>
-        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3m0 12v3M5.6 5.6l2.2 2.2m8.4 8.4 2.2 2.2M3 12h3m12 0h3M5.6 18.4l2.2-2.2m8.4-8.4 2.2-2.2"/></svg>誤差 <b>±5 張</b></span>
-        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><b>實測優先</b>，沒實測才用自動換算</span>
+        <span class="chip"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>內部人員使用</span>
+        <span class="chip"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5 17.5 17.5"/><path d="m21 21-1-1"/><path d="m3 3 1 1"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/></svg>一包 <b>500g</b></span>
+        <span class="chip"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3m0 12v3M5.6 5.6l2.2 2.2m8.4 8.4 2.2 2.2M3 12h3m12 0h3M5.6 18.4l2.2-2.2m8.4-8.4 2.2-2.2"/></svg>誤差 <b>±5 張</b></span>
+        <span class="chip"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><b>實測優先</b>，沒實測才用自動換算</span>
       </div>
 
       <!-- Tabs -->
       <div class="tabs" role="tablist" aria-label="功能分頁">
         <button type="button" class="tab active" id="tabBtnConv" role="tab" aria-selected="true" aria-controls="panelConv">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 8.7 15.3 2.7a1 1 0 0 0-1.4 0l-11.2 11.2a1 1 0 0 0 0 1.4l6 6a1 1 0 0 0 1.4 0L21.3 10a1 1 0 0 0 0-1.3Z"/><path d="m7.5 10.5 2 2"/><path d="m10.5 7.5 2 2"/><path d="m13.5 4.5 2 2"/></svg>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 8.7 15.3 2.7a1 1 0 0 0-1.4 0l-11.2 11.2a1 1 0 0 0 0 1.4l6 6a1 1 0 0 0 1.4 0L21.3 10a1 1 0 0 0 0-1.3Z"/><path d="m7.5 10.5 2 2"/><path d="m10.5 7.5 2 2"/><path d="m13.5 4.5 2 2"/></svg>
           <span><span class="tt">尺寸換算</span><span class="ts">秤重 → 一包張數 · 對照表</span></span>
         </button>
         <button type="button" class="tab" id="tabBtnPrice" role="tab" aria-selected="false" aria-controls="panelPrice">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8"/><path d="M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h.01M16 19h.01"/></svg>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8"/><path d="M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h.01M16 19h.01"/></svg>
           <span><span class="tt">POF 定價試算</span><span class="ts">進貨成本 → 售價 · 利潤</span></span>
         </button>
         <button type="button" class="tab" id="tabBtnBag" role="tab" aria-selected="false" aria-controls="panelBag">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
           <span><span class="tt">POF 袋尺寸</span><span class="ts">產品長寬高 → 袋子尺寸 · 3D 模擬</span></span>
         </button>
       </div>
 
       <!-- ============ Panel: conversion ============ -->
       <div id="panelConv" role="tabpanel" aria-labelledby="tabBtnConv">
+      <ol class="guide" aria-label="操作步驟"><li><span class="g-num" aria-hidden="true">1</span>輸入尺寸與秤重</li><li class="g-arrow" aria-hidden="true">→</li><li><span class="g-num" aria-hidden="true">2</span>看右邊一包張數</li><li class="g-arrow" aria-hidden="true">→</li><li><span class="g-num" aria-hidden="true">3</span>複製結果，或帶入定價</li></ol>
       <!-- Calculator -->
       <section class="card" aria-label="換算器">
-        <div class="sec-head"><span class="sec-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8"/><path d="M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h.01M16 19h.01"/></svg></span><h2>換算器</h2></div>
+        <div class="sec-head"><span class="sec-ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8"/><path d="M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h.01M16 19h.01"/></svg></span><h2>換算器</h2></div>
         <p class="sub">輸入尺寸和秤重，右邊即時換算；系統會即時比對對照表，全新尺寸時「加入對照表」會閃爍提醒備存。</p>
         <div class="calc-grid">
           <div>
@@ -742,6 +789,7 @@
               <div class="field">
                 <label for="inW">寬度</label>
                 <div class="input-row"><input type="text" id="inW" inputmode="decimal" step="0.1" min="0" value="15" /><span class="unit">cm</span></div>
+                <span class="hint">可填小數，例：14.5</span>
               </div>
               <div class="field">
                 <label for="inH">長度</label>
@@ -764,6 +812,7 @@
               <div class="field">
                 <label for="inPack">一包重量</label>
                 <div class="input-row"><input type="text" id="inPack" inputmode="decimal" step="1" min="0" value="500" /><span class="unit">g / 包</span></div>
+                <span class="hint">通常一包 500g，改了結果會跟著換算</span>
               </div>
               <div class="field">
                 <label for="inMeasured">實測一包張數 <span class="hint">（有填就用它）</span></label>
@@ -772,19 +821,19 @@
             </div>
             <div class="calc-actions">
               <button class="btn" id="btnAdd" type="button" data-state="exists">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
                 <span id="btnAddLabel">加入對照表</span>
                 <span class="new-badge" id="addNewBadge" hidden>全新 · 建議加入</span>
               </button>
-              <button class="btn primary" id="btnCopyCalc" type="button">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <button class="btn primary" id="btnCopyCalc" type="button" title="複製這筆結果：尺寸、重量、張數三行格式">
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                 複製這筆結果
               </button>
-              <button class="btn alt2" id="btnToPrice" type="button">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              <button class="btn alt2" id="btnToPrice" type="button" title="帶入定價：把這個尺寸帶到 POF 定價試算">
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
                 帶入定價
               </button>
-              <button class="btn ghost" id="btnReset" type="button">重設</button>
+              <button class="btn ghost" id="btnReset" type="button" title="重設：回到預設的 15 × 15 範例數值"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>重設</button>
             </div>
             <div class="size-hint exists" id="sizeHint" role="status" aria-live="polite" hidden></div>
           </div>
@@ -816,18 +865,18 @@
 
       <!-- Quick sizes -->
       <section class="card" aria-label="常用尺寸">
-        <div class="sec-head"><span class="sec-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span><h2>常用尺寸</h2></div>
+        <div class="sec-head"><span class="sec-ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span><h2>常用尺寸</h2></div>
         <p class="sub">點一張卡片，就把那個尺寸和秤重帶進換算器；卡片右上角的 × 可以直接刪除那個尺寸。</p>
         <div class="sort-bar">
-          <span class="sort-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/></svg>排序依據</span>
+          <span class="sort-label"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/></svg>排序依據</span>
           <div class="sort-group" id="sortGroup" role="group" aria-label="排序依據，點同一個按鈕可反向排序">
             <button type="button" class="sort-btn active" data-sort-key="width" data-dir="asc" aria-pressed="true">
               <span class="sort-name">寬</span>
-              <span class="sort-state"><svg class="sort-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg><span class="sort-dir-label">小 → 大</span></span>
+              <span class="sort-state"><svg aria-hidden="true" focusable="false" class="sort-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg><span class="sort-dir-label">小 → 大</span></span>
             </button>
             <button type="button" class="sort-btn" data-sort-key="sum" data-dir="asc" aria-pressed="false">
               <span class="sort-name">寬＋長總和</span>
-              <span class="sort-state"><svg class="sort-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg><span class="sort-dir-label">小 → 大</span></span>
+              <span class="sort-state"><svg aria-hidden="true" focusable="false" class="sort-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg><span class="sort-dir-label">小 → 大</span></span>
             </button>
           </div>
           <span class="sort-note" id="sortNote">目前：寬 · 小 → 大，對照表同步</span>
@@ -837,29 +886,29 @@
 
       <!-- Table -->
       <section class="card" aria-label="對照表">
-        <div class="sec-head"><span class="sec-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/><path d="M15 3v18"/></svg></span><h2>對照表</h2></div>
+        <div class="sec-head"><span class="sec-ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/><path d="M15 3v18"/></svg></span><h2>對照表</h2></div>
         <p class="sub" id="tableSub">共 16 筆 · 一包 500g</p>
         <div class="toolbar">
           <label class="btn small" for="fileImport" style="cursor:pointer">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg>
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg>
             匯入 CSV / JSON
           </label>
           <input type="file" id="fileImport" accept=".csv,.json,text/csv,application/json" hidden />
           <button class="btn small" id="btnTemplate" type="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
             下載範本
           </button>
           <button class="btn small" id="btnCsv" type="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
             匯出 CSV
           </button>
           <button class="btn small" id="btnJson" type="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
             匯出 JSON
           </button>
           <span class="spacer"></span>
-          <button class="btn small" id="btnCopyAll" type="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <button class="btn small" id="btnCopyAll" type="button" title="複製全部：對照表全部尺寸">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
             複製全部
           </button>
         </div>
@@ -869,8 +918,8 @@
         <div class="import-box" id="importBox" hidden>
           <p id="importText"></p>
           <div class="btns">
-            <button class="btn small primary" id="btnImportOk" type="button">確認匯入</button>
-            <button class="btn small" id="btnImportCancel" type="button">取消</button>
+            <button class="btn small primary" id="btnImportOk" type="button"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>確認匯入</button>
+            <button class="btn small" id="btnImportCancel" type="button"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>取消</button>
           </div>
         </div>
         <div class="rows" id="rows"></div>
@@ -878,21 +927,21 @@
 
       <!-- How it works -->
       <section class="card" aria-label="換算說明">
-        <div class="sec-head"><span class="sec-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></span><h2>怎麼換算</h2></div>
+        <div class="sec-head"><span class="sec-ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></span><h2>怎麼換算</h2></div>
         <p class="sub">三個步驟：先秤重，再套自動係數，有實測就用實測蓋過。</p>
         <div class="steps">
           <div class="step">
-            <div class="sn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>步驟 1</div>
+            <div class="sn"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>步驟 1</div>
             <h3>秤重</h3>
             <p>拿 10 張以上放上電子秤，張數越多、單張重量越準。</p>
           </div>
           <div class="step">
-            <div class="sn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14v3"/><path d="M12 9v8"/><path d="M17 5v12"/></svg>步驟 2</div>
+            <div class="sn"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14v3"/><path d="M12 9v8"/><path d="M17 5v12"/></svg>步驟 2</div>
             <h3>自動係數</h3>
             <p>單張 0.67g 以下係數 0.86，1.00g 以上係數 1.00，中間按重量內插，最高不超過 1.00。</p>
           </div>
           <div class="step">
-            <div class="sn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>步驟 3</div>
+            <div class="sn"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>步驟 3</div>
             <h3>實測覆寫</h3>
             <p>填了「實測一包張數」後，主結果改用實測值，並算出實測係數供對照。</p>
           </div>
@@ -903,17 +952,19 @@
 
       <!-- ============ Panel: pricing ============ -->
       <div id="panelPrice" role="tabpanel" aria-labelledby="tabBtnPrice" hidden>
+      <ol class="guide" aria-label="操作步驟"><li><span class="g-num" aria-hidden="true">1</span>搜尋或選取尺寸</li><li class="g-arrow" aria-hidden="true">→</li><li><span class="g-num" aria-hidden="true">2</span>確認單價、物流與售價</li><li class="g-arrow" aria-hidden="true">→</li><li><span class="g-num" aria-hidden="true">3</span>看利潤，複製報價</li></ol>
       <div class="price-grid">
 
         <!-- Product & purchasing -->
         <section class="card" aria-label="產品與進貨">
-          <div class="sec-head"><span class="sec-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span><h2>產品與進貨</h2></div>
+          <div class="sec-head"><span class="sec-ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span><h2>產品與進貨</h2></div>
           <p class="sub">先從資料庫選尺寸，單價和單重會自動帶入；資料庫沒有的新尺寸，搜尋後會先用面積推估參考值帶入，廠商回覆後再改正式價格。</p>
 
           <div class="pick-box">
             <div class="field">
-              <label for="pSearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>搜尋尺寸</label>
-              <div class="input-row"><input type="text" id="pSearch" placeholder="例：1515、5x41 或 30*45 都可以" /><button type="button" class="btn primary" id="btnSearch">搜尋</button></div>
+              <label for="pSearch"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>搜尋尺寸</label>
+              <div class="input-row"><input type="text" id="pSearch" placeholder="例：1515、5x41 或 30*45 都可以" /><button type="button" class="btn primary" id="btnSearch" title="搜尋：新尺寸會先給面積推估參考值"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>搜尋</button></div>
+              <span class="hint">也可以從下方快速選取；資料庫沒有的新尺寸，會先給面積推估參考值</span>
               <div class="search-hint" id="searchHint" hidden></div>
             </div>
             <div class="field" style="margin-top:10px">
@@ -923,14 +974,14 @@
             <div class="field" style="margin-top:12px">
               <label>膜料類型</label>
               <div class="seg" role="group" aria-label="膜料類型">
-                <button type="button" id="filmStd" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>標準膜 0.02</button>
-                <button type="button" id="filmLow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>低溫膜 0.015</button>
+                <button type="button" id="filmStd" class="active"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>標準膜 0.02</button>
+                <button type="button" id="filmLow"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>低溫膜 0.015</button>
               </div>
               <div class="seg-note" id="filmNote" hidden>低溫膜已自動加價 +0.025 RMB</div>
             </div>
             <div class="pick-info" id="prodInfo">尚未選尺寸，可直接手動輸入單價與單重；在「尺寸換算」新增的尺寸也會出現在上方選單，選了就自動帶入單張重量。</div>
             <div class="cross-ref" id="crossRef" hidden>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
               <span id="crossRefText"></span>
             </div>
           </div>
@@ -943,15 +994,17 @@
             <div class="field">
               <label for="pRmb">單價（人民幣）</label>
               <div class="input-row"><input type="text" id="pRmb" inputmode="decimal" step="0.001" min="0" value="0.5" /><span class="unit">¥</span></div>
+              <span class="hint">廠商正式報價填這裡，改完按下方「儲存單價」</span>
               <div class="price-save-actions">
-                <button type="button" class="btn small primary" id="btnSavePrice" disabled>儲存單價</button>
-                <button type="button" class="btn small ghost danger" id="btnClearPrice" hidden>清除已儲存</button>
+                <button type="button" class="btn small primary" id="btnSavePrice" disabled title="儲存單價：把目前單價記在這個尺寸，下次自動帶入"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg>儲存單價</button>
+                <button type="button" class="btn small ghost danger" id="btnClearPrice" hidden title="清除已儲存：刪掉這個尺寸已儲存的單價"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>清除已儲存</button>
               </div>
               <div class="price-save-note" id="priceSaveNote">先選擇尺寸，才能儲存這個尺寸的單價。</div>
             </div>
             <div class="field">
               <label for="pWeight">單張重量</label>
               <div class="input-row"><input type="text" id="pWeight" inputmode="decimal" step="0.001" min="0" value="7" /><span class="unit">g</span></div>
+              <span class="hint">一張膜的重量；新尺寸會先用面積推估</span>
             </div>
           </div>
           <div class="src-row" id="srcRow">
@@ -963,13 +1016,13 @@
 
           <div class="fwd-section">
             <div class="field">
-              <label for="fwdSelect"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9Z"/><path d="m3 9 2.45-4.9A2 2 0 0 1 7.24 3h9.52a2 2 0 0 1 1.8 1.1L21 9"/><path d="M16 13a2 2 0 1 1-4 0"/></svg>集運站</label>
+              <label for="fwdSelect"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9Z"/><path d="m3 9 2.45-4.9A2 2 0 0 1 7.24 3h9.52a2 2 0 0 1 1.8 1.1L21 9"/><path d="M16 13a2 2 0 1 1-4 0"/></svg>集運站</label>
               <div class="fwd-row">
                 <span class="fwd-dot" id="fwdDot" aria-hidden="true"></span>
                 <select id="fwdSelect" aria-label="選擇集運站"></select>
-                <button type="button" class="btn small" id="btnFwdAdd">新增</button>
-                <button type="button" class="btn small" id="btnFwdEdit">編輯</button>
-                <button type="button" class="btn small danger" id="btnFwdDel">刪除</button>
+                <button type="button" class="btn small" id="btnFwdAdd" title="新增集運站"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>新增集運站</button>
+                <button type="button" class="btn small" id="btnFwdEdit" title="編輯集運站"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>編輯</button>
+                <button type="button" class="btn small danger" id="btnFwdDel" title="刪除集運站"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>刪除</button>
               </div>
               <p class="fwd-hint">合作的集運站各存一家：名稱、聯絡人、電話、地址與運送條件分開存；切換後，下方四種物流費率、條件判斷與成本計算會跟著換，已選的物流方式會保留。</p>
             </div>
@@ -1046,11 +1099,11 @@
               <div class="fwd-subhead">空運站點費率清單 <span class="hint" style="font-weight:400;color:var(--muted)">（選配）</span></div>
               <p class="fwd-subhint">這家如果依出貨站點／航線分價，就在這裡逐筆加；有清單時，試算選空運會多出站點選擇器，費率、時效與派送費跟著該筆走。沒有就留空，維持上面的普貨／食品單價。</p>
               <div id="fwdAirOpts"></div>
-              <button type="button" class="btn small" id="btnFwdAirOptAdd">＋ 新增一筆空運費率</button>
+              <button type="button" class="btn small" id="btnFwdAirOptAdd"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>新增一筆空運費率</button>
               <div class="fwd-subhead">海快品類費率清單 <span class="hint" style="font-weight:400;color:var(--muted)">（選配）</span></div>
               <p class="fwd-subhint">這家如果依貨物品類分價，就在這裡逐筆加；有清單時，試算選海快會多出品類選擇器。報關費（每票）與操作費（每公斤）是條件式收費：僅特殊商品正式報關時才計入成本，試算時打開海快下方的「特殊商品，需正式報關」開關才會算。</p>
               <div id="fwdSeaCats"></div>
-              <button type="button" class="btn small" id="btnFwdSeaCatAdd">＋ 新增一筆海快品類</button>
+              <button type="button" class="btn small" id="btnFwdSeaCatAdd"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>新增一筆海快品類</button>
               <div class="fwd-rates" style="margin-top:10px">
                 <div class="field">
                   <label for="fwdSeaFastCustoms">海快報關費 <span class="hint">（沒有可留空）</span></label>
@@ -1070,14 +1123,14 @@
                 <textarea id="fwdAddress" rows="3" placeholder="省／市／區／街道／倉庫地址…"></textarea>
               </div>
               <div class="fwd-form-actions">
-                <button type="button" class="btn small primary" id="btnFwdSave">儲存集運站</button>
-                <button type="button" class="btn small" id="btnFwdCancel">取消</button>
+                <button type="button" class="btn small primary" id="btnFwdSave"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg>儲存集運站</button>
+                <button type="button" class="btn small" id="btnFwdCancel"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>取消</button>
               </div>
             </div>
             <div class="fwd-cond-box" id="fwdCondBox">
               <button type="button" class="fwd-cond-head" id="fwdCondToggle" aria-expanded="false" aria-controls="fwdCondBody">
                 <span>運送條件</span>
-                <svg class="fwd-cond-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                <svg class="fwd-cond-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
               </button>
               <div class="fwd-cond-body" id="fwdCondBody" hidden>
                 <div class="fwd-cond-text is-empty" id="fwdCondText">尚未填寫運送條件，按上方「編輯」補上。</div>
@@ -1086,12 +1139,12 @@
           </div>
 
           <div class="field" style="margin-top:14px">
-            <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18H3c-.6 0-1-.4-1-1V7c0-.6.4-1 1-1h10c.6 0 1 .4 1 1v11"/><path d="M14 9h4l4 4v4c0 .6-.4 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>國際物流（人民幣 / kg）</label>
+            <label><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18H3c-.6 0-1-.4-1-1V7c0-.6.4-1 1-1h10c.6 0 1 .4 1 1v11"/><path d="M14 9h4l4 4v4c0 .6-.4 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>國際物流（人民幣 / kg）</label>
             <div class="ship-grid" id="shipGrid">
-              <button type="button" class="ship-btn" data-ship="air"><span class="sl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>空運</span><span class="sr">¥13.6</span></button>
-              <button type="button" class="ship-btn" data-ship="sea_express"><span class="sl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6-.5 1.2-1 2.5-1 2.5 0 2.5 2 5 2 1.3 0 1.9-.5 2.5-1"/><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path d="M12 10v4"/><path d="M12 2v3"/></svg>海特</span><span class="sr">¥15</span></button>
-              <button type="button" class="ship-btn active" data-ship="sea_fast"><span class="sl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6-.5 1.2-1 2.5-1 2.5 0 2.5 2 5 2 1.3 0 1.9-.5 2.5-1"/><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path d="M12 10v4"/><path d="M12 2v3"/></svg>海快</span><span class="sr">¥10</span></button>
-              <button type="button" class="ship-btn" data-ship="sea"><span class="sl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6-.5 1.2-1 2.5-1 2.5 0 2.5 2 5 2 1.3 0 1.9-.5 2.5-1"/><path d="M4 18 3 11h18l-1 7"/><path d="M3 11l9-7 9 7"/><path d="M10 4V2h4v2"/></svg>海運</span><span class="sr">¥9.5</span></button>
+              <button type="button" class="ship-btn" data-ship="air"><span class="sl"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>空運</span><span class="sr">¥13.6</span></button>
+              <button type="button" class="ship-btn" data-ship="sea_express"><span class="sl"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6-.5 1.2-1 2.5-1 2.5 0 2.5 2 5 2 1.3 0 1.9-.5 2.5-1"/><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path d="M12 10v4"/><path d="M12 2v3"/></svg>海特</span><span class="sr">¥15</span></button>
+              <button type="button" class="ship-btn active" data-ship="sea_fast"><span class="sl"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6-.5 1.2-1 2.5-1 2.5 0 2.5 2 5 2 1.3 0 1.9-.5 2.5-1"/><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path d="M12 10v4"/><path d="M12 2v3"/></svg>海快</span><span class="sr">¥10</span></button>
+              <button type="button" class="ship-btn" data-ship="sea"><span class="sl"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6-.5 1.2-1 2.5-1 2.5 0 2.5 2 5 2 1.3 0 1.9-.5 2.5-1"/><path d="M4 18 3 11h18l-1 7"/><path d="M3 11l9-7 9 7"/><path d="M10 4V2h4v2"/></svg>海運</span><span class="sr">¥9.5</span></button>
             </div>
           </div>
 
@@ -1122,7 +1175,7 @@
           <div class="ship-note info" id="shipNote" hidden></div>
 
           <div class="fwd-addr-box" id="fwdAddrBox">
-            <div class="fwd-addr-head"><span id="fwdAddrTitle">集運地址</span><button type="button" class="btn small" id="btnCopyAddr" disabled>複製地址</button></div>
+            <div class="fwd-addr-head"><span id="fwdAddrTitle">集運地址</span><button type="button" class="btn small" id="btnCopyAddr" disabled title="複製地址（自動轉簡體）"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>複製地址</button></div>
             <div class="fwd-contact" id="fwdContactLine" hidden></div>
             <div class="fwd-addr-text is-empty" id="fwdAddrText">尚未填寫地址，按上方「編輯」補上。</div>
           </div>
@@ -1130,21 +1183,22 @@
           <div class="field" style="margin-top:14px">
             <label for="pTotalQty">採購總庫存</label>
             <div class="input-row"><input type="text" id="pTotalQty" inputmode="numeric" step="1" min="0" value="1000" /><span class="unit">張</span></div>
+            <span class="hint">這次進貨總張數，用來算總重和物流攤提</span>
             <div class="mini-meta"><span id="pTotalWeight">總重 7.0 kg</span><span id="pTotalInvest">總投入 NT$ 0</span></div>
           </div>
         </section>
 
         <!-- Packaging & pricing -->
         <section class="card" aria-label="銷售與包裝">
-          <div class="sec-head"><span class="sec-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><h2>銷售與包裝</h2></div>
+          <div class="sec-head"><span class="sec-ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><h2>銷售與包裝</h2></div>
           <p class="sub">設定一包賣幾張、目標淨利和標準售價。</p>
 
           <div class="pick-box">
             <div class="field">
               <label>銷售包裝設定</label>
               <div class="seg" role="group" aria-label="包裝換算方式">
-                <button type="button" id="modeWeight" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>重量換算</button>
-                <button type="button" id="modeDirect"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>直接輸入</button>
+                <button type="button" id="modeWeight" class="active"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>重量換算</button>
+                <button type="button" id="modeDirect"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>直接輸入</button>
               </div>
             </div>
             <div id="packWeightRow" style="margin-top:12px">
@@ -1166,14 +1220,14 @@
               </div>
             </div>
             <div class="pack-split">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z"/><path d="m7 16.5-4.74-2.85"/><path d="m7 16.5 5-3"/><path d="M7 16.5v5.17"/><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8A2 2 0 0 0 22 17.87v-3.24a2 2 0 0 0-.97-1.71l-4.03-2.42-5 3Z"/><path d="m17 16.5-5-3"/><path d="m17 16.5 4.74-2.85"/><path d="M17 16.5v5.17"/><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z"/><path d="M12 8 7.26 5.15"/><path d="m12 8 4.74-2.85"/><path d="M12 13.5V8"/></svg>
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z"/><path d="m7 16.5-4.74-2.85"/><path d="m7 16.5 5-3"/><path d="M7 16.5v5.17"/><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8A2 2 0 0 0 22 17.87v-3.24a2 2 0 0 0-.97-1.71l-4.03-2.42-5 3Z"/><path d="m17 16.5-5-3"/><path d="m17 16.5 4.74-2.85"/><path d="M17 16.5v5.17"/><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z"/><path d="M12 8 7.26 5.15"/><path d="m12 8 4.74-2.85"/><path d="M12 13.5V8"/></svg>
               <span>庫存可分</span>
               <div class="pv"><b id="pPacks">14 包</b><span id="pLeftover">餘 6 張</span></div>
             </div>
           </div>
 
           <div class="field">
-            <label for="pMargin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>期望淨利 <span class="badge auto" id="pMarginLabel">35%</span></label>
+            <label for="pMargin"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>期望淨利 <span class="badge auto" id="pMarginLabel">35%</span></label>
             <input type="range" id="pMargin" min="0" max="100" step="5" value="35" />
           </div>
 
@@ -1181,8 +1235,9 @@
             <div class="field">
               <label for="pBasePrice">標準售價（每包 <span id="pPriceQtyLabel">71</span> 張）</label>
               <div class="input-row"><input type="text" id="pBasePrice" inputmode="decimal" step="1" min="0" value="250" /><span class="unit">元</span></div>
+              <span class="hint">一包的標準售價；點右邊「建議售價」可直接套用</span>
             </div>
-            <button type="button" class="suggest-btn" id="btnSuggest"><span class="sk">建議售價</span><span class="sv" id="pSuggested">NT$ 0</span></button>
+            <button type="button" class="suggest-btn" id="btnSuggest" title="建議售價：點一下套用"><span class="sk">建議售價</span><span class="sv" id="pSuggested">NT$ 0</span></button>
           </div>
           <div class="per-sheet">換算單張單價 <b id="pPerSheet">3.52</b> 元 / 張</div>
 
@@ -1212,7 +1267,7 @@
         <!-- Dashboard -->
         <div class="dash" aria-label="利潤儀表板">
           <div class="dash-tiers">
-            <div class="dt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>客戶等級試算</div>
+            <div class="dt"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>客戶等級試算</div>
             <div class="tier-grid" id="tierGrid">
               <button type="button" class="tier active" data-tier="standard"><span class="tr"><span>標準售價</span></span><span class="tm" data-tm="standard">淨利率 —</span></button>
               <button type="button" class="tier" data-tier="general"><span class="tr"><span>一般</span><span class="td">95折</span></span><span class="tm" data-tm="general">淨利率 —</span></button>
@@ -1234,9 +1289,9 @@
             </div>
             <div class="break-box">
               <button type="button" class="break-btn open" id="btnBreak" aria-expanded="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>
                 成本結構詳情
-                <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+                <svg aria-hidden="true" focusable="false" class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
               </button>
               <div class="break-body" id="breakBody">
                 <div class="bt"><span>硬成本合計</span><span id="dHardTotal">NT$ 0</span></div>
@@ -1258,8 +1313,8 @@
           <div class="dash-status ok" id="dStatus"></div>
           <div class="dash-actions">
             <div class="quote-preview"><span class="qk">報價複製內容（給員工報價用）</span><span id="quotePreview"></span></div>
-            <button type="button" class="dash-copy" id="btnCopyQuote">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <button type="button" class="dash-copy" id="btnCopyQuote" title="複製報價：貼給員工或客戶">
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
               複製報價
             </button>
           </div>
@@ -1270,27 +1325,31 @@
 
       <!-- ============ Panel: POF bag size ============ -->
       <div id="panelBag" role="tabpanel" aria-labelledby="tabBtnBag" hidden>
+      <ol class="guide" aria-label="操作步驟"><li><span class="g-num" aria-hidden="true">1</span>輸入產品長寬高</li><li class="g-arrow" aria-hidden="true">→</li><li><span class="g-num" aria-hidden="true">2</span>選袋子方案</li><li class="g-arrow" aria-hidden="true">→</li><li><span class="g-num" aria-hidden="true">3</span>看 3D 模擬，複製或帶入定價</li></ol>
       <section class="card" aria-label="POF 袋尺寸計算">
-        <div class="sec-head"><span class="sec-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span><h2>產品尺寸 → 袋子尺寸</h2></div>
+        <div class="sec-head"><span class="sec-ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span><h2>產品尺寸 → 袋子尺寸</h2></div>
         <p class="sub">輸入產品的長、寬、高（單位 mm），即時算出最合適的 POF 熱縮膜袋尺寸；選好方案後，下面有 3D 模擬可以看裝入和收縮的狀態。</p>
         <div class="fields bag-fields">
           <div class="field">
             <label for="bagL">產品長度 L</label>
             <div class="input-row"><input type="text" id="bagL" inputmode="decimal" step="1" min="0" value="500" /><span class="unit">mm</span></div>
+            <span class="hint">產品最長的一邊</span>
           </div>
           <div class="field">
             <label for="bagW">產品寬度 W</label>
             <div class="input-row"><input type="text" id="bagW" inputmode="decimal" step="1" min="0" value="250" /><span class="unit">mm</span></div>
+            <span class="hint">開口要包住的寬邊</span>
           </div>
           <div class="field">
             <label for="bagH">產品高度／厚度 H</label>
             <div class="input-row"><input type="text" id="bagH" inputmode="decimal" step="1" min="0" value="60" /><span class="unit">mm</span></div>
+            <span class="hint">厚度或高度，越厚袋子要越大</span>
           </div>
         </div>
         <div class="formula-box" id="bagFormulaBox">
           <button type="button" class="formula-head" id="bagFormulaToggle" aria-expanded="false" aria-controls="bagFormulaBody">
             <span>計算公式說明</span>
-            <svg class="formula-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            <svg class="formula-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
           </button>
           <div class="formula-body" id="bagFormulaBody" hidden>
             <div class="frow"><span class="fk2">開口（短邊）＝ 寬 ＋ 高 ＋ 10mm</span><span class="fc" id="fOpenCalc">250 ＋ 60 ＋ 10 ＝ <b>320mm</b></span></div>
@@ -1304,8 +1363,8 @@
             <div class="plan-dims" id="stdDims">開口 320mm × 長邊 620mm</div>
             <p class="plan-desc">依公式剛好包覆，適合機器或熟手操作。</p>
             <div class="plan-actions">
-              <button type="button" class="btn small" data-copy-plan="standard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>複製尺寸</button>
-              <button type="button" class="btn small alt2" data-price-plan="standard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>帶入定價</button>
+              <button type="button" class="btn small" data-copy-plan="standard"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>複製尺寸</button>
+              <button type="button" class="btn small alt2" data-price-plan="standard"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>帶入定價</button>
             </div>
           </article>
           <article class="plan-card selected" id="planRec" data-plan="recommended" tabindex="0" role="button" aria-pressed="true" aria-label="選擇 NOAHSHOP 推薦方案">
@@ -1313,24 +1372,24 @@
             <div class="plan-dims" id="recDims">開口 320mm × 長邊 640mm</div>
             <p class="plan-desc">長度額外增加 2cm，好裝入、容錯率高。</p>
             <div class="plan-actions">
-              <button type="button" class="btn small" data-copy-plan="recommended"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>複製尺寸</button>
-              <button type="button" class="btn small alt2" data-price-plan="recommended"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>帶入定價</button>
+              <button type="button" class="btn small" data-copy-plan="recommended"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>複製尺寸</button>
+              <button type="button" class="btn small alt2" data-price-plan="recommended"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>帶入定價</button>
             </div>
           </article>
         </div>
       </section>
 
       <section class="card" aria-label="3D 裝入模擬">
-        <div class="sec-head"><span class="sec-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.466 7.5C15.643 4.237 13.952 2 12 2 9.239 2 7 6.477 7 12s2.239 10 5 10c.342 0 .677-.069 1-.2"/><path d="m15.194 13.707 3.814 1.86-1.86 3.814"/><path d="M19 15.57c-1.804.885-4.274 1.43-7 1.43-5.523 0-10-2.239-10-5s4.477-5 10-5c4.838 0 8.873 1.718 9.8 4"/></svg></span><h2>3D 裝入模擬</h2></div>
+        <div class="sec-head"><span class="sec-ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.466 7.5C15.643 4.237 13.952 2 12 2 9.239 2 7 6.477 7 12s2.239 10 5 10c.342 0 .677-.069 1-.2"/><path d="m15.194 13.707 3.814 1.86-1.86 3.814"/><path d="M19 15.57c-1.804.885-4.274 1.43-7 1.43-5.523 0-10-2.239-10-5s4.477-5 10-5c4.838 0 8.873 1.718 9.8 4"/></svg></span><h2>3D 裝入模擬</h2></div>
         <p class="sub">橘色實心的是產品、黃框是 POF 袋（產品外框為虛線、袋子為實線）。空袋是扁平的一片，只有邊線、底部是一條線、沒有底面；按播放看產品從開口滑入、把扁袋撐開，再收縮包緊、底部這時才變成面；也可以拖動進度拉桿停在任何狀態，拖動畫面可以旋轉視角。</p>
         <div class="stage" id="bagStage">
           <div id="bagCanvasWrap"></div>
           <div class="stage-fallback" id="bagFallback" hidden>3D 預覽需要載入 Three.js 函式庫，目前無法顯示；上方算出的袋子尺寸不受影響。</div>
         </div>
         <div class="bag-controls">
-          <button type="button" class="btn primary" id="btnBagPlay"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="m7 4.5 13 7.5-13 7.5z"/></svg><span>播放</span></button>
-          <button type="button" class="btn" id="btnBagReplay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span>重播</span></button>
-          <button type="button" class="btn" id="btnBagExport" aria-live="polite"><span class="rec-dot" aria-hidden="true"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg><span id="btnBagExportLabel">匯出 MP4</span></button>
+          <button type="button" class="btn primary" id="btnBagPlay"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="m7 4.5 13 7.5-13 7.5z"/></svg><span>播放</span></button>
+          <button type="button" class="btn" id="btnBagReplay"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span>重播</span></button>
+          <button type="button" class="btn" id="btnBagExport" aria-live="polite" title="匯出 MP4：把 3D 模擬錄成影片下載"><span class="rec-dot" aria-hidden="true"></span><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg><span id="btnBagExportLabel">匯出 MP4</span></button>
           <input type="range" id="bagProgress" min="0" max="1000" step="1" value="0" aria-label="模擬進度" />
           <span class="bag-status" id="bagStatus">未裝入</span>
         </div>
@@ -1561,9 +1620,9 @@
             measured: (isFinite(m) && m > 0) ? m : null
           };
         }
-        var ICON_SPARK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/></svg>';
-        var ICON_CHECK_CIRCLE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>';
-        var ICON_WARN_TRI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>';
+        var ICON_SPARK = '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/></svg>';
+        var ICON_CHECK_CIRCLE = '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>';
+        var ICON_WARN_TRI = '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>';
         function fmtW(v){
           if (!isFinite(v)) return "—";
           return v < 0.1 ? String(parseFloat(v.toFixed(4))) : fmt2(v);
@@ -1736,11 +1795,12 @@
           }
         }
 
-        var ICON_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
-        var ICON_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
-        var ICON_PRICE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>';
-        var ICON_LOAD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>';
-        var ICON_TRASH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>';
+        var ICON_X = '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
+        var ICON_COPY = '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+        var ICON_PRICE = '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>';
+        var ICON_LOAD = '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>';
+        var ICON_TRASH = '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>';
+        var ICON_SAVE = '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg>';
 
         function sortedIndices(){
           var idx = rows.map(function(_, i){ return i; });
@@ -1779,7 +1839,7 @@
             qh += '<div class="quick" data-idx="' + i + '">' +
                   '<div class="qs">' + esc(fmtDim(r.w)) + " × " + esc(fmtDim(r.h)) + '</div>' +
                   '<div class="qn">約 ' + esc(fmtInt(c.main)) + ' 張 / 包</div>' +
-                  '<button type="button" class="quick-del" data-del="' + i + '" aria-label="刪除 ' + esc(fmtDim(r.w)) + " × " + esc(fmtDim(r.h)) + '" title="刪除這個尺寸">' + ICON_X + '</button></div>';
+                  '<button type="button" class="quick-del" data-del="' + i + '" aria-label="刪除常用尺寸 ' + esc(fmtDim(r.w)) + " × " + esc(fmtDim(r.h)) + '" title="刪除常用尺寸 ' + esc(fmtDim(r.w)) + " × " + esc(fmtDim(r.h)) + '">' + ICON_X + '</button></div>';
           });
           $("quickGrid").innerHTML = qh || '<p class="empty-note">目前沒有任何尺寸。</p>';
 
@@ -1807,7 +1867,7 @@
                   '<div class="row-measured"><label for="m-' + i + '">實測一包張數</label>' +
                   '<input type="text" id="m-' + i + '" data-measured="' + i + '" inputmode="numeric" step="1" min="0" placeholder="未填" value="' + (r.measured !== null && r.measured !== undefined ? esc(fmtDim(r.measured)) : "") + '" /></div>' +
                   '<div class="row-actions">' +
-                    (c.hasMeasured ? '<button type="button" class="btn small" data-act="clear" data-idx="' + i + '">清除實測</button>' : '') +
+                    (c.hasMeasured ? '<button type="button" class="btn small" data-act="clear" data-idx="' + i + '">' + ICON_X + '清除實測</button>' : '') +
                     '<button type="button" class="btn small" data-act="copy" data-idx="' + i + '">' + ICON_COPY + '複製</button>' +
                     '<button type="button" class="btn small" data-act="load" data-idx="' + i + '">' + ICON_LOAD + '帶入換算</button>' +
                     '<button type="button" class="btn small" data-act="price" data-idx="' + i + '">' + ICON_PRICE + '帶入定價</button>' +
@@ -2532,9 +2592,11 @@
           if (!btn) return;
           var size = P.size;
           var cur = num($("pRmb").value);
+          var prodInfoEl = $("prodInfo");
+          if (prodInfoEl) prodInfoEl.classList.toggle("is-empty", !size);
           if (!size){
             btn.disabled = true;
-            btn.textContent = "儲存單價";
+            btn.innerHTML = ICON_SAVE + "儲存單價";
             clear.hidden = true;
             note.className = "price-save-note";
             note.textContent = "先選擇尺寸，才能儲存這個尺寸的單價。";
@@ -2542,7 +2604,7 @@
           }
           var savedFin = savedFinalPrice(size);
           if (savedFin === null){
-            btn.textContent = "儲存單價";
+            btn.innerHTML = ICON_SAVE + "儲存單價";
             btn.disabled = !isFinite(cur);
             clear.hidden = true;
             if (est.priceActive){
@@ -2556,7 +2618,7 @@
           }
           clear.hidden = false;
           var dirty = isFinite(cur) && Math.abs(cur - savedFin) > 1e-9;
-          btn.textContent = dirty ? "更新單價" : "已儲存";
+          btn.innerHTML = dirty ? ICON_SAVE + "更新單價" : ICON_CHECK_CIRCLE + "已儲存";
           btn.disabled = !dirty;
           note.className = "price-save-note is-saved";
           note.textContent = dirty
@@ -2826,8 +2888,8 @@
         /* -------- 「最划算」比較：目前這家集運站、用目前總重，逐一算各物流方式的總物流費 --------
            空運有站點清單就逐站點比、沒有就比普貨（有食品價再加比食品）；海快有品類清單就逐品類比。
            看貨報價／未設定費率／未達海運最低公斤數的方式不列入比較，改列在小結註明無法比較。 */
-        var ICON_AWARD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17.5 22l-5.5-3-5.5 3L8.5 13"/></svg>';
-        var ICON_STAR = '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 2.5l2.95 6.36 6.55.57-4.95 4.37 1.45 6.45L12 16.9l-6 3.35 1.45-6.45L2.5 9.43l6.55-.57z"/></svg>';
+        var ICON_AWARD = '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17.5 22l-5.5-3-5.5 3L8.5 13"/></svg>';
+        var ICON_STAR = '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 2.5l2.95 6.36 6.55.57-4.95 4.37 1.45 6.45L12 16.9l-6 3.35 1.45-6.45L2.5 9.43l6.55-.57z"/></svg>';
         function shipCandidates(){
           var f = activeForwarder();
           var list = [], excluded = [];
@@ -3382,8 +3444,8 @@
           bar.style.width = Math.min(Math.max(c.marginPct, 0), 100) + "%";
           bar.style.background = c.profit > 0 ? "var(--panel-good)" : "var(--panel-bad)";
           var st = $("dStatus");
-          var checkSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
-          var warnSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>';
+          var checkSvg = '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+          var warnSvg = '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>';
           if (c.profit < 0){
             st.className = "dash-status bad";
             st.innerHTML = warnSvg + "<span>虧損警示：請調整售價或折扣</span>";
@@ -3624,7 +3686,7 @@
               '<div class="field"><label>派送費門檻</label><div class="input-row"><input type="text" class="ao-threshold" inputmode="decimal" placeholder="例：10" value="' + esc(fmtOpt(o.deliveryThreshold)) + '" /><span class="unit">kg</span></div></div>' +
             '</div>' +
             '<div class="field" style="margin-top:8px"><label>備註</label><input type="text" class="ao-note" placeholder="例：粉末／液體／電池不能出" value="' + esc(o.note || "") + '" /></div>' +
-            '<button type="button" class="btn small danger fwd-opt-del">刪除這筆</button>';
+            '<button type="button" class="btn small danger fwd-opt-del">' + ICON_TRASH + '刪除這筆</button>';
           wrap.querySelector(".fwd-opt-del").addEventListener("click", function(){ wrap.remove(); });
           $("fwdAirOpts").appendChild(wrap);
         }
@@ -3654,7 +3716,7 @@
               '<div class="field"><label>品類</label><input type="text" class="sc-cat" placeholder="例：普貨包稅／鞋子類" value="' + esc(o.category || "") + '" /></div>' +
               '<div class="field"><label>單價</label><div class="input-row"><input type="text" class="sc-price" inputmode="decimal" placeholder="例：8.6" value="' + esc(fmtOpt(o.price)) + '" /><span class="unit">¥ / kg</span></div></div>' +
             '</div>' +
-            '<button type="button" class="btn small danger fwd-opt-del">刪除這筆</button>';
+            '<button type="button" class="btn small danger fwd-opt-del">' + ICON_TRASH + '刪除這筆</button>';
           wrap.querySelector(".fwd-opt-del").addEventListener("click", function(){ wrap.remove(); });
           $("fwdSeaCats").appendChild(wrap);
         }
@@ -4561,8 +4623,8 @@
           applyBagFrame();
           B3.raf = requestAnimationFrame(bagLoop);
         }
-        var ICON_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="m7 4.5 13 7.5-13 7.5z"/></svg>';
-        var ICON_PAUSE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M8.5 5v14M15.5 5v14"/></svg>';
+        var ICON_PLAY = '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="m7 4.5 13 7.5-13 7.5z"/></svg>';
+        var ICON_PAUSE = '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M8.5 5v14M15.5 5v14"/></svg>';
         function syncBagPlayBtn(){
           $("btnBagPlay").innerHTML = B3.playing ? ICON_PAUSE + "<span>暫停</span>" : ICON_PLAY + "<span>播放</span>";
         }
