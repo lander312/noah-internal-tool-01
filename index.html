@@ -118,6 +118,17 @@
       .static-note b{color:var(--ink)}
       .src-tag.manual{background:var(--surface-2);color:var(--muted)}
       .src-tag.none{background:var(--danger-soft);color:var(--danger)}
+      /* 面積推估參考值：琥珀底＋虛線框，跟正式價格的實心標籤一眼分開（#6b4500 / #fbe3ae 對比約 6.7:1） */
+      .src-tag.est{
+        background:#fbe3ae;color:#6b4500;border:1.5px dashed #b7791f;font-weight:900;
+        white-space:normal;line-height:1.45;
+      }
+      .src-item{max-width:100%}
+      #estMargin{
+        width:56px;padding:3px 6px;font-size:13.5px;font-weight:700;border-radius:8px;
+        border:1.5px dashed #b7791f;background:#fffdf6;text-align:right;
+      }
+      .est-margin .unit{font-size:12.5px;font-weight:700;color:#6b4500}
       .src-tag{white-space:nowrap}
       .src-row{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin-top:9px}
       .src-row:not(:has(.src-item:not([hidden]))){display:none}
@@ -149,6 +160,7 @@
         padding:9px 16px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;
         transition:background .15s,border-color .15s;white-space:nowrap;
       }
+      .btn[hidden]{display:none}
       .btn:hover{border-color:var(--accent)}
       .btn svg{width:16px;height:16px;flex:none}
       .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
@@ -351,6 +363,7 @@
       .price-save-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
       .price-save-note{font-size:12px;line-height:1.5;color:var(--muted)}
       .price-save-note.is-saved{color:var(--good);font-weight:700}
+      .price-save-note.is-est{color:#6b4500;font-weight:700}
       /* ---------- forwarders ---------- */
       .fwd-section{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
       .fwd-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
@@ -895,7 +908,7 @@
         <!-- Product & purchasing -->
         <section class="card" aria-label="產品與進貨">
           <div class="sec-head"><span class="sec-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span><h2>產品與進貨</h2></div>
-          <p class="sub">先從資料庫選尺寸，單價和單重會自動帶入。</p>
+          <p class="sub">先從資料庫選尺寸，單價和單重會自動帶入；資料庫沒有的新尺寸，搜尋後會先用面積推估參考值帶入，廠商回覆後再改正式價格。</p>
 
           <div class="pick-box">
             <div class="field">
@@ -943,6 +956,7 @@
           </div>
           <div class="src-row" id="srcRow">
             <span class="src-item" id="pRmbSrcItem" hidden><span class="src-k">單價</span><span class="src-tag auto" id="pRmbSrc"></span></span>
+            <span class="src-item est-margin" id="estMarginItem" hidden><label class="src-k" for="estMargin">安全邊際</label><input type="text" id="estMargin" inputmode="decimal" value="10" aria-label="推估單價安全邊際百分比" /><span class="unit">%</span></span>
             <span class="src-item" id="pWeightSrcItem" hidden><span class="src-k">單重</span><span class="src-tag auto" id="pWeightSrc"></span></span>
           </div>
           <p class="static-note" style="margin-top:10px">提醒：膜重看面積，不是寬＋長總和；總和接近的尺寸，重量可能差兩倍多。</p>
@@ -2426,6 +2440,92 @@
         }
         function dispSize(sizeStr){ return String(sizeStr).replace("*", " × "); }
 
+        /* -------- 面積推估參考值（新尺寸、廠商還沒回覆正式價格時先用） --------
+           依據是面積不是長寬加總：單價 = 面積最接近的資料庫尺寸成本 × 面積比 ×（1 + 安全邊際%）；
+           單重 = 面積最接近的已知單重 × 面積比（不加邊際）。欄位保持可編輯，
+           使用者一手動改，推估就停手（標籤改「手動輸入」，改邊際也不再覆寫）。 */
+        var est = {
+          offered:false,        /* 目前尺寸有提供單價推估（安全邊際輸入顯示中） */
+          priceActive:false,    /* 單價欄位目前是推估值、尚未被手動改過 */
+          weightActive:false,   /* 單重欄位目前是推估值、尚未被手動改過 */
+          margin:10,            /* 安全邊際 %，預設 10 */
+          priceRef:null,        /* {size, ratio} 單價推估依據 */
+          weightRef:null        /* {size, ratio} 單重推估依據 */
+        };
+        function renderEstMargin(){
+          var m = $("estMarginItem");
+          if (m) m.hidden = !est.offered;
+        }
+        function clearEstimate(){
+          est.offered = false;
+          est.priceActive = false;
+          est.weightActive = false;
+          est.priceRef = null;
+          est.weightRef = null;
+          renderEstMargin();
+        }
+        function fmtRatio(r){ return "×" + r.toFixed(2); }
+        function estTagText(ref){
+          return "面積推估參考值（依 " + dispSize(ref.size) + " 推估，面積比 " + fmtRatio(ref.ratio) + "，可修改）";
+        }
+        /* 面積最接近的定價資料庫尺寸（單價推估依據，只用 53 筆正式價格） */
+        function nearestDbByArea(w, h){
+          var area = w * h, best = null;
+          PRODUCT_DB.forEach(function(p){
+            var sp = sizeParts(p.size);
+            if (!isFinite(sp.w) || !isFinite(sp.h) || !(p.cost > 0)) return;
+            var d = Math.abs(sp.w * sp.h - area) / area;
+            if (!best || d < best.d) best = {d:d, prod:p, ratio:area / (sp.w * sp.h)};
+          });
+          return best;
+        }
+        /* 面積最接近的已知單重（定價資料庫重量＋尺寸換算表單張重；同尺寸本身不算） */
+        function nearestWeightByArea(w, h){
+          var area = w * h, best = null;
+          function consider(rw, rh, s){
+            if (!isFinite(rw) || !isFinite(rh) || !isFinite(s) || !(s > 0)) return;
+            if (rw === w && rh === h) return;
+            var d = Math.abs(rw * rh - area) / area;
+            if (!best || d < best.d) best = {d:d, size:fmtDim(rw) + "*" + fmtDim(rh), weight:s, ratio:area / (rw * rh)};
+          }
+          PRODUCT_DB.forEach(function(p){ var sp = sizeParts(p.size); consider(sp.w, sp.h, p.weight); });
+          rows.forEach(function(r){ consider(r.w, r.h, compute(r).single); });
+          return best;
+        }
+        function applyPriceEstimate(w, h){
+          var ref = nearestDbByArea(w, h);
+          if (!ref) return null;
+          est.priceRef = {size:ref.prod.size, ratio:ref.ratio, cost:ref.prod.cost};
+          est.offered = true;
+          est.priceActive = true;
+          P.rmbBase = ref.prod.cost * ref.ratio * (1 + est.margin / 100);
+          setSrcTag("pRmbSrc", "est", estTagText(est.priceRef));
+          flashInput($("pRmb"));
+          renderEstMargin();
+          return est.priceRef;
+        }
+        function applyWeightEstimate(w, h){
+          var ref = nearestWeightByArea(w, h);
+          if (!ref) return null;
+          est.weightRef = {size:ref.size, ratio:ref.ratio};
+          est.weightActive = true;
+          P.weight = ref.weight * ref.ratio;
+          $("pWeight").value = String(parseFloat(P.weight.toFixed(4)));
+          setSrcTag("pWeightSrc", "est", estTagText(est.weightRef));
+          flashInput($("pWeight"));
+          return est.weightRef;
+        }
+        /* 新尺寸帶入時統一入口：先清掉上一尺寸的推估狀態，再依缺的欄位推估。
+           needPrice=false 代表已有正式／已儲存單價（優先，不推估、也不顯示邊際輸入）；
+           needWeight=false 代表已有同尺寸實測／換算單重。 */
+        function applyEstimates(w, h, needPrice, needWeight){
+          clearEstimate();
+          var out = {price:null, weight:null};
+          if (needPrice) out.price = applyPriceEstimate(w, h);
+          if (needWeight) out.weight = applyWeightEstimate(w, h);
+          return out;
+        }
+
         /* -------- 儲存單價：按鈕狀態 / 帶入 -------- */
         function updateSavePriceUI(){
           var btn = $("btnSavePrice"), clear = $("btnClearPrice"), note = $("priceSaveNote");
@@ -2445,8 +2545,13 @@
             btn.textContent = "儲存單價";
             btn.disabled = !isFinite(cur);
             clear.hidden = true;
-            note.className = "price-save-note";
-            note.textContent = "這個尺寸還沒有儲存過單價，填好按「儲存單價」就會記住。";
+            if (est.priceActive){
+              note.className = "price-save-note is-est";
+              note.textContent = "目前是面積推估參考值，不是廠商正式報價；可先儲存，廠商回覆後再更新成正式價格。";
+            } else {
+              note.className = "price-save-note";
+              note.textContent = "這個尺寸還沒有儲存過單價，填好按「儲存單價」就會記住。";
+            }
             return;
           }
           clear.hidden = false;
@@ -2912,7 +3017,7 @@
                         esc(sizeStr) + "（換算表 · 單重 " + esc(fmt2(c.single)) + "g）</option>";
           });
           /* 已儲存單價、但不在資料庫也不在換算表的尺寸（例如重新整理後換算表已還原）：
-             仍列在選單，選了就帶回已儲存單價，單重請手動輸入 */
+             仍列在選單，選了就帶回已儲存單價，單重用面積推估參考值帶入 */
           var savedHtml = "";
           Object.keys(savedPrices).forEach(function(sizeStr){
             if (getSavedPrice(sizeStr) === null) return;
@@ -2967,9 +3072,9 @@
           hint.hidden = false;
           if (pick.value.indexOf("conv:") === 0){
             hint.innerHTML = "已帶入 <b>" + esc(dispSize(pick.label)) + "</b>：單重已自動帶入" +
-              (getSavedPrice(pick.label) !== null ? "，單價已帶入已儲存的 ¥" + esc(fmtPriceVal(savedFinalPrice(pick.label))) + "。" : "，單價請手動輸入。");
+              (getSavedPrice(pick.label) !== null ? "，單價已帶入已儲存的 ¥" + esc(fmtPriceVal(savedFinalPrice(pick.label))) + "。" : "，單價先用面積推估參考值帶入（可修改）。");
           } else if (pick.value.indexOf("saved:") === 0){
-            hint.innerHTML = "已帶入 <b>" + esc(dispSize(pick.label)) + "</b>：單價已帶入已儲存的 ¥" + esc(fmtPriceVal(savedFinalPrice(pick.label))) + "，單張重量請手動輸入。";
+            hint.innerHTML = "已帶入 <b>" + esc(dispSize(pick.label)) + "</b>：單價已帶入已儲存的 ¥" + esc(fmtPriceVal(savedFinalPrice(pick.label))) + "，單重先用面積推估參考值帶入（可修改）。";
           } else {
             hint.innerHTML = "已帶入 <b>" + esc(dispSize(pick.label)) + "</b>，單價與單重已自動填入" +
               (getSavedPrice(pick.label) !== null ? "（單價為已儲存的 ¥" + esc(fmtPriceVal(savedFinalPrice(pick.label))) + "）" : "") + "。";
@@ -2997,6 +3102,33 @@
               (matches.length > 1 ? "，可從下方選單選取，或把尺寸打完整自動帶入。" : "。");
           }
         }
+        /* 搜尋字是完整尺寸（寬*長）但資料庫／換算表／已儲存都沒有 → 新尺寸，
+           直接帶入面積推估參考值，不留空等手動輸入；不是完整尺寸或已有同尺寸就回 null */
+        function parseUnknownSize(term){
+          var m = /^(\d+(?:\.\d+)?)\*(\d+(?:\.\d+)?)$/.exec(term || "");
+          if (!m) return null;
+          var w = parseFloat(m[1]), h = parseFloat(m[2]);
+          if (!(w > 0) || !(h > 0) || w > 1000 || h > 1000) return null;
+          var sizeStr = fmtDim(w) + "*" + fmtDim(h);
+          if (findProduct(sizeStr) || findRow(w, h) >= 0 || getSavedPrice(sizeStr) !== null) return null;
+          return {w:w, h:h, size:sizeStr};
+        }
+        function applyUnknownSize(unk){
+          /* 同一個新尺寸已帶入過就不再重套，避免使用者手動改好的值被搜尋欄的後續輸入覆寫 */
+          if (P.size === unk.size && est.offered) return;
+          var raw = $("pSearch").value.trim();
+          P.size = unk.size;
+          var out = applyEstimates(unk.w, unk.h, true, true);
+          $("prodInfo").innerHTML = "新尺寸 <b>" + esc(fmtDim(unk.w)) + " × " + esc(fmtDim(unk.h)) + "</b>：定價資料庫沒有這個尺寸，單價與單重先用面積推估參考值帶入" +
+            (out.price ? "（單價依 " + esc(dispSize(out.price.size)) + " 推估，含安全邊際 " + esc(fmtDim(est.margin)) + "%）" : "") +
+            "，廠商回覆正式價格後請直接修改欄位。";
+          var hint = $("searchHint");
+          hint.className = "search-hint alert";
+          hint.hidden = false;
+          hint.innerHTML = "資料庫沒有「<b>" + esc(raw) + "</b>」，已先用面積推估參考值帶入單價與單重（琥珀色標籤），可直接修改；廠商回覆後再改成正式價格。";
+          syncSellQtyFromWeight();
+          renderPricing();
+        }
         function runSearch(forceFirst){
           var term = normSizeKey($("pSearch").value);
           var matches = renderProductOptions();
@@ -3004,6 +3136,8 @@
           if (!pick && forceFirst && matches.length === 1) pick = matches[0];
           if (pick){ applySearchPick(pick); return; }
           if (!term) return;
+          var unk = parseUnknownSize(term);
+          if (unk && (forceFirst || !matches.length)){ applyUnknownSize(unk); return; }
           updateSearchHint(matches, term);
           if (matches.length > 1) $("pProduct").focus();
         }
@@ -3291,8 +3425,10 @@
           var term = normSizeKey(this.value);
           var matches = renderProductOptions();
           var pick = pickFromMatches(matches, term);
-          if (pick) applySearchPick(pick);
-          else updateSearchHint(matches, term);
+          if (pick){ applySearchPick(pick); return; }
+          var unk = parseUnknownSize(term);
+          if (unk && !matches.length){ applyUnknownSize(unk); return; }
+          updateSearchHint(matches, term);
         });
         $("pSearch").addEventListener("keydown", function(e){
           if (e.key === "Enter"){ e.preventDefault(); runSearch(true); }
@@ -3302,10 +3438,13 @@
         function applyProductSelection(val){
           if (val.indexOf("saved:") === 0){
             var sSize = val.slice(6);
+            var ssp = sizeParts(sSize);
             P.size = sSize;
             applySavedPrice();
-            $("prodInfo").innerHTML = "已帶入有儲存單價的尺寸 <b>" + esc(dispSize(sSize)) + "</b>：單價 <b>¥" + esc(fmtPriceVal(savedFinalPrice(sSize))) + "</b> 已自動帶入；單張重量請手動輸入（或先到「尺寸換算」秤重後帶入）。";
-            setSrcTag("pWeightSrc", "none", "單重請手動輸入");
+            /* 單價用已儲存的正式值（優先於推估）；單重沒有同尺寸紀錄，先用面積推估參考值 */
+            var sOut = applyEstimates(ssp.w, ssp.h, false, true);
+            $("prodInfo").innerHTML = "已帶入有儲存單價的尺寸 <b>" + esc(dispSize(sSize)) + "</b>：單價 <b>¥" + esc(fmtPriceVal(savedFinalPrice(sSize))) + "</b> 已自動帶入；單張重量先用面積推估參考值帶入" +
+              (sOut.weight ? "（依 " + esc(dispSize(sOut.weight.size)) + " 推估）" : "") + "，有實測值可直接修改。";
             syncSellQtyFromWeight();
             renderPricing();
             return;
@@ -3324,11 +3463,14 @@
               }
               P.packTarget = r.pack;
               $("pPackTarget").value = String(r.pack);
-              $("prodInfo").innerHTML = "由換算表帶入 <b>" + esc(fmtDim(r.w)) + " × " + esc(fmtDim(r.h)) + "</b>：單張重量 <b>" + esc(fmt2(cc.single)) + " g</b> · 一包約 <b>" + esc(fmtInt(cc.main)) + " 張</b>（" + esc(fmtDim(r.pack)) + "g / 包）；單價請手動輸入。";
               setSrcTag("pWeightSrc", "auto", "由換算表帶入（" + dispSize(sizeStr) + "）");
-              setSrcTag("pRmbSrc", "none", "沒有價格，請手動輸入");
               if (applySavedPrice()){
+                clearEstimate();
                 $("prodInfo").innerHTML = "由換算表帶入 <b>" + esc(fmtDim(r.w)) + " × " + esc(fmtDim(r.h)) + "</b>：單張重量 <b>" + esc(fmt2(cc.single)) + " g</b> · 一包約 <b>" + esc(fmtInt(cc.main)) + " 張</b>（" + esc(fmtDim(r.pack)) + "g / 包）；單價已帶入已儲存的 <b>¥" + esc(fmtPriceVal(savedFinalPrice(sizeStr))) + "</b>。";
+              } else {
+                var cOut = applyEstimates(r.w, r.h, true, false);
+                $("prodInfo").innerHTML = "由換算表帶入 <b>" + esc(fmtDim(r.w)) + " × " + esc(fmtDim(r.h)) + "</b>：單張重量 <b>" + esc(fmt2(cc.single)) + " g</b> · 一包約 <b>" + esc(fmtInt(cc.main)) + " 張</b>（" + esc(fmtDim(r.pack)) + "g / 包）；定價資料庫沒有這個尺寸，單價先用面積推估參考值帶入" +
+                  (cOut.price ? "（依 " + esc(dispSize(cOut.price.size)) + " 推估，含安全邊際 " + esc(fmtDim(est.margin)) + "%）" : "") + "，廠商回覆後再改正式價格。";
               }
               flashInput($("pWeight"));
               setPackMode(true);
@@ -3337,6 +3479,7 @@
           }
           P.size = val;
           var prod = findProduct(P.size);
+          clearEstimate();
           if (prod){
             P.rmbBase = prod.cost;
             P.weight = prod.weight;
@@ -3370,6 +3513,8 @@
         $("pRate").addEventListener("input", function(){ P.rate = num(this.value) || 0; renderPricing(); });
         $("pRmb").addEventListener("input", function(){
           var v = num(this.value);
+          /* 使用者手動改過單價：推估停手，之後改安全邊際也不再覆寫這個值 */
+          est.priceActive = false;
           P.rmbBase = isFinite(v) ? v - (P.film === "low_temp" ? 0.025 : 0) : 0;
           var savedFin = savedFinalPrice(P.size);
           if (savedFin !== null && isFinite(v) && Math.abs(v - savedFin) <= 1e-9){
@@ -3388,7 +3533,10 @@
           P.rmbBase = v - (P.film === "low_temp" ? 0.025 : 0);
           savedPrices[P.size] = P.rmbBase;
           lsSet(LS_PRICES_KEY, savedPrices);
+          /* 存下來就變成已儲存單價，推估狀態結束（邊際輸入收起）；選單同步出現這個尺寸 */
+          clearEstimate();
           setSrcTag("pRmbSrc", "saved", "由已儲存單價帶入（" + dispSize(P.size) + "）");
+          renderProductOptions();
           renderPricing();
           toast((isUpdate ? "已更新 " : "已儲存 ") + dispSize(P.size) + " 的單價 ¥" + fmtPriceVal(v));
         });
@@ -3396,15 +3544,37 @@
           if (!P.size || getSavedPrice(P.size) === null) return;
           delete savedPrices[P.size];
           lsSet(LS_PRICES_KEY, savedPrices);
+          /* 清除後欄位的值保留當手動輸入，不被推估覆寫；未知尺寸把邊際輸入叫回來備用 */
+          est.priceActive = false;
+          est.offered = !findProduct(P.size);
+          renderEstMargin();
           setSrcTag("pRmbSrc", "manual", "手動輸入");
+          renderProductOptions();
           renderPricing();
           toast("已清除 " + dispSize(P.size) + " 的已儲存單價");
         });
         $("pWeight").addEventListener("input", function(){
+          est.weightActive = false;
           P.weight = num(this.value) || 0;
           setSrcTag("pWeightSrc", "manual", "手動輸入");
           syncSellQtyFromWeight();
           renderPricing();
+        });
+        /* 安全邊際：只重算還沒被手動改過的推估單價；單重不加邊際、不受影響 */
+        $("estMargin").addEventListener("input", function(){
+          var v = num(this.value);
+          if (!isFinite(v) || v < 0) return;
+          est.margin = v;
+          if (est.priceActive && est.priceRef){
+            /* 資訊框裡寫的邊際 % 跟著更新，不留舊數字（手動改過單價後就不再動它） */
+            var info = $("prodInfo");
+            if (info) info.innerHTML = info.innerHTML.replace(/安全邊際 [\d.]+%/, "安全邊際 " + fmtDim(est.margin) + "%");
+            P.rmbBase = est.priceRef.cost * est.priceRef.ratio * (1 + est.margin / 100);
+            renderPricing();
+          }
+        });
+        $("estMargin").addEventListener("blur", function(){
+          this.value = fmtDim(est.margin);
         });
         function renderPricingNoRmb(){
           /* same as renderPricing but keep the RMB input as typed */
@@ -3749,11 +3919,16 @@
         $("pRmb").addEventListener("blur", function(){
           var n = num(this.value);
           if (isFinite(n)){
+            var wasEstimate = est.priceActive && Math.abs(n - finalRmb()) <= 1e-9;
             P.rmbBase = n - (P.film === "low_temp" ? 0.025 : 0);
             var savedFin = savedFinalPrice(P.size);
-            if (savedFin !== null && Math.abs(n - savedFin) <= 1e-9){
+            if (wasEstimate){
+              /* 只是點進來又離開、沒改值：維持推估標籤，不要誤判成手動輸入 */
+              setSrcTag("pRmbSrc", "est", estTagText(est.priceRef));
+            } else if (savedFin !== null && Math.abs(n - savedFin) <= 1e-9){
               setSrcTag("pRmbSrc", "saved", "由已儲存單價帶入（" + dispSize(P.size) + "）");
             } else {
+              est.priceActive = false;
               setSrcTag("pRmbSrc", "manual", "手動輸入");
             }
           }
@@ -3834,6 +4009,7 @@
           P.packTarget = r.pack;
           $("pPackTarget").value = String(r.pack);
           if (prod){
+            clearEstimate();
             P.size = prod.size;
             P.rmbBase = prod.cost;
             P.weight = prod.weight;
@@ -3852,11 +4028,14 @@
               P.weight = c.single;
               $("pWeight").value = String(parseFloat(c.single.toFixed(4)));
             }
-            $("prodInfo").innerHTML = "由換算表帶入 <b>" + esc(fmtDim(r.w)) + " × " + esc(fmtDim(r.h)) + "</b>：單張重量 <b>" + esc(fmt2(c.single)) + " g</b> · 一包約 <b>" + esc(fmtInt(c.main)) + " 張</b>（" + esc(fmtDim(r.pack)) + "g / 包）；單價請手動輸入。";
             setSrcTag("pWeightSrc", "auto", "由換算表帶入（" + esc(fmtDim(r.w)) + " × " + esc(fmtDim(r.h)) + "）");
-            setSrcTag("pRmbSrc", "none", "沒有價格，請手動輸入");
             if (applySavedPrice()){
+              clearEstimate();
               $("prodInfo").innerHTML = "由換算表帶入 <b>" + esc(fmtDim(r.w)) + " × " + esc(fmtDim(r.h)) + "</b>：單張重量 <b>" + esc(fmt2(c.single)) + " g</b> · 一包約 <b>" + esc(fmtInt(c.main)) + " 張</b>（" + esc(fmtDim(r.pack)) + "g / 包）；單價已帶入已儲存的 <b>¥" + esc(fmtPriceVal(savedFinalPrice(sizeStr))) + "</b>。";
+            } else {
+              var rOut = applyEstimates(r.w, r.h, true, false);
+              $("prodInfo").innerHTML = "由換算表帶入 <b>" + esc(fmtDim(r.w)) + " × " + esc(fmtDim(r.h)) + "</b>：單張重量 <b>" + esc(fmt2(c.single)) + " g</b> · 一包約 <b>" + esc(fmtInt(c.main)) + " 張</b>（" + esc(fmtDim(r.pack)) + "g / 包）；定價資料庫沒有這個尺寸，單價先用面積推估參考值帶入" +
+                (rOut.price ? "（依 " + esc(dispSize(rOut.price.size)) + " 推估，含安全邊際 " + esc(fmtDim(est.margin)) + "%）" : "") + "，廠商回覆後再改正式價格。";
             }
             flashInput($("pWeight"));
           }
@@ -3960,12 +4139,13 @@
         });
 
         /* 袋尺寸 → 定價：開口 × 長邊（mm 換成 cm）當成袋子尺寸帶入；
-           定價資料庫／換算表有同尺寸就帶單價與單重，沒有就留空手動輸入（作法比照換算表帶入定價） */
+           定價資料庫／換算表有同尺寸就帶單價與單重，沒有的欄位用面積推估參考值先帶入（作法比照換算表帶入定價） */
         function applyBagToPricing(openMm, lenMm){
           var openCm = openMm / 10, lenCm = lenMm / 10;
           var sizeStr = fmtDim(openCm) + "*" + fmtDim(lenCm);
           var prod = findProduct(sizeStr);
           if (prod){
+            clearEstimate();
             P.size = prod.size;
             P.rmbBase = prod.cost;
             P.weight = prod.weight;
@@ -3987,20 +4167,24 @@
             if (hasSingle){
               P.weight = cc.single;
               $("pWeight").value = String(parseFloat(cc.single.toFixed(4)));
-              $("prodInfo").innerHTML = "由 POF 袋尺寸帶入 <b>" + esc(fmtDim(openCm)) + " × " + esc(fmtDim(lenCm)) + "</b>：換算表有同尺寸，單張重量 <b>" + esc(fmt2(cc.single)) + " g</b> 已帶入；單價請手動輸入。";
               setSrcTag("pWeightSrc", "auto", "由換算表帶入（" + dispSize(sizeStr) + "）");
-              setSrcTag("pRmbSrc", "none", "沒有價格，請手動輸入");
               flashInput($("pWeight"));
-              syncSellQtyFromWeight();
-            } else {
-              $("prodInfo").innerHTML = "由 POF 袋尺寸帶入 <b>" + esc(fmtDim(openCm)) + " × " + esc(fmtDim(lenCm)) + "</b>：定價資料庫與換算表都沒有這個尺寸，單價與單張重量請手動輸入。";
-              setSrcTag("pRmbSrc", "none", "沒有價格，請手動輸入");
-              setSrcTag("pWeightSrc", "none", "單重請手動輸入");
             }
             if (applySavedPrice()){
+              /* 已儲存單價優先；單重沒有同尺寸紀錄時才推估 */
+              var bOutS = applyEstimates(openCm, lenCm, false, !hasSingle);
               $("prodInfo").innerHTML = "由 POF 袋尺寸帶入 <b>" + esc(fmtDim(openCm)) + " × " + esc(fmtDim(lenCm)) + "</b>：單價已帶入已儲存的 <b>¥" + esc(fmtPriceVal(savedFinalPrice(sizeStr))) + "</b>" +
-                (hasSingle ? "；單張重量 <b>" + esc(fmt2(cc.single)) + " g</b> 已由換算表帶入。" : "；單張重量請手動輸入。");
+                (hasSingle ? "；單張重量 <b>" + esc(fmt2(cc.single)) + " g</b> 已由換算表帶入。"
+                           : "；單張重量先用面積推估參考值帶入" + (bOutS.weight ? "（依 " + esc(dispSize(bOutS.weight.size)) + " 推估）" : "") + "。");
+            } else {
+              var bOut = applyEstimates(openCm, lenCm, true, !hasSingle);
+              $("prodInfo").innerHTML = "由 POF 袋尺寸帶入 <b>" + esc(fmtDim(openCm)) + " × " + esc(fmtDim(lenCm)) + "</b>：定價資料庫沒有這個尺寸，單價先用面積推估參考值帶入" +
+                (bOut.price ? "（依 " + esc(dispSize(bOut.price.size)) + " 推估，含安全邊際 " + esc(fmtDim(est.margin)) + "%）" : "") +
+                (hasSingle ? "；單張重量 <b>" + esc(fmt2(cc.single)) + " g</b> 已由換算表帶入。"
+                           : "；單張重量也先用面積推估參考值帶入" + (bOut.weight ? "（依 " + esc(dispSize(bOut.weight.size)) + " 推估）" : "") + "。") +
+                "廠商回覆後再改正式價格。";
             }
+            syncSellQtyFromWeight();
           }
           renderProductOptions();
           renderPricing();
