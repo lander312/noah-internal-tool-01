@@ -735,33 +735,173 @@
         .dash-status.warn,.dash-status.bad,.dash-status.warn svg,.dash-status.bad svg,.suggest-btn.attention,#btnAdd.is-new,#btnAdd.is-new .new-badge,input.just-filled,#btnBagExport.recording .rec-dot{animation:none}
         #btnAdd.is-new{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
       }
+    
+      /* ===== A 儀表板（左導覽＋卡片工作區）＋ C 雙欄對照 ===== */
+      .app-shell{
+        display:grid;grid-template-columns:254px minmax(0,1fr);gap:22px;align-items:start;
+        max-width:1480px;margin:0 auto;padding:18px 18px 40px;
+      }
+      .workspace{min-width:0}
+      .side-nav{
+        position:sticky;top:18px;height:calc(100dvh - 36px);overflow-y:auto;
+        background:var(--panel);color:var(--panel-ink);border-radius:18px;
+        padding:22px 16px 18px;display:flex;flex-direction:column;gap:18px;
+        box-shadow:var(--shadow);scrollbar-width:thin;
+      }
+      .side-nav .head-row{display:block}
+      .side-nav h1{color:var(--panel-ink);font-size:25px;margin:0 0 8px}
+      .side-nav .lede{color:var(--panel-muted);font-size:13px;line-height:1.65;margin:0}
+      .side-nav .tabs{
+        flex-direction:column;gap:8px;background:transparent;border:0;box-shadow:none;
+        padding:0;margin:0;border-radius:0;
+      }
+      .side-nav .tab{
+        flex:none;width:100%;min-height:58px;padding:10px 13px;border-radius:12px;
+        color:var(--panel-muted);border:1.5px solid transparent;
+      }
+      .side-nav .tab .tt{font-size:16px}
+      .side-nav .tab .ts{display:block;font-size:11.5px;opacity:.85}
+      .side-nav .tab:not(.active):hover{background:var(--panel-soft);color:#fff}
+      .side-nav .tab.active{background:var(--accent);color:var(--accent-ink);border-color:rgba(255,255,255,.25)}
+      .side-nav .chips{flex-direction:column;align-items:flex-start;gap:7px;margin:0}
+      .side-nav .chip{display:block;background:var(--panel-soft);border-color:var(--panel-line);color:var(--panel-ink);font-size:12.5px;line-height:1.55;border-radius:12px}
+      .side-nav .chip svg{vertical-align:-2px;margin-right:6px}
+      .side-nav .chip svg{color:var(--panel-muted)}
+      .side-nav .chip b{color:#fff}
+      .side-nav .theme-box{margin:auto 0 0;text-align:left;border-top:1px solid var(--panel-line);padding-top:14px}
+      .side-nav .theme-box .tl{color:var(--panel-muted);justify-content:flex-start}
+      .side-nav .theme-btns{flex-wrap:wrap}
+      .side-nav .theme-btn{background:transparent;border-color:var(--panel-line);color:var(--panel-ink);min-height:44px}
+      .side-nav .theme-btn[aria-pressed="true"]{background:#fff;border-color:#fff;color:var(--ink)}
+      .side-nav :focus-visible{outline:3px solid #fff;outline-offset:2px}
+      .workspace .guide{margin-bottom:18px}
+      .btn,.btn.small{min-height:44px}
+      .sort-btn,.seg button{min-height:44px}
+      .quick-del{width:36px;height:36px}
+      /* 雙欄對照 */
+      .conv-grid,.price-grid,.bag-grid{
+        display:grid;gap:20px;align-items:start;margin-bottom:20px;
+      }
+      .conv-grid{grid-template-columns:minmax(0,1.04fr) minmax(340px,.96fr)}
+      .price-grid{grid-template-columns:minmax(0,1.02fr) minmax(350px,.98fr)}
+      .bag-grid{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)}
+      .conv-left,.price-left,.price-right{display:flex;flex-direction:column;gap:20px;min-width:0}
+      .conv-left .card,.price-left .card,.price-right .card{margin-bottom:0}
+      .conv-right{position:sticky;top:18px;min-width:0}
+      .calc-grid{grid-template-columns:1fr}
+      .result-card{margin-bottom:0}
+      .result-card .result-box{margin-top:2px}
+      .result-num{font-size:54px}
+      .result-range{font-size:17px;font-weight:700;color:var(--ink);margin-top:4px}
+      .coef-title{font-size:12.5px;font-weight:900;color:var(--muted);margin:18px 0 20px}
+      .coef-wrap{margin-top:2px;padding:0 16px}
+      .result-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+      .result-actions .btn{flex:1 1 150px;justify-content:center;min-height:50px;font-size:15px}
+      /* KPI 大數字卡 */
+      .kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+      .kpi-card{
+        background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+        box-shadow:var(--shadow);padding:14px 15px 12px;min-width:0;
+      }
+      .kpi-k{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:900;color:var(--muted)}
+      .kpi-k svg{width:15px;height:15px;flex:none}
+      .kpi-v{font-size:clamp(21px,2.2vw,29px);font-weight:900;line-height:1.2;color:var(--ink);
+        font-variant-numeric:tabular-nums;white-space:nowrap;margin-top:5px}
+      .kpi-v.pos{color:var(--good)}
+      .kpi-v.neg{color:var(--danger)}
+      .kpi-note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:3px;font-variant-numeric:tabular-nums}
+      /* 橫條圖（成本組成／集運比價共用） */
+      .bar-chart{display:flex;flex-direction:column;gap:11px}
+      .bar-row{display:grid;grid-template-columns:104px minmax(0,1fr) 118px;gap:10px;align-items:center}
+      .bar-label{font-size:13px;font-weight:700;color:var(--ink);line-height:1.35;min-width:0}
+      .bar-label .bar-sub{display:block;font-size:11px;font-weight:500;color:var(--muted)}
+      .bar-track{height:16px;border-radius:6px;background:var(--surface-2);overflow:hidden}
+      .bar-fill{height:100%;border-radius:6px;min-width:0;transition:width .25s ease}
+      .bar-fill.c1{background:var(--accent)}
+      .bar-fill.c2{background:var(--accent-2)}
+      .bar-fill.c3{background:#5d6a60}
+      .bar-fill.c4{background:#9a7b24}
+      .bar-fill.c5{background:#7c8a7e}
+      .bar-value{font-size:13.5px;font-weight:900;color:var(--ink);text-align:right;
+        font-variant-numeric:tabular-nums;line-height:1.35}
+      .bar-value .bar-share{display:block;font-size:11px;font-weight:500;color:var(--muted)}
+      .chart-note{font-size:12.5px;color:var(--muted);margin-top:12px;line-height:1.6}
+      .chart-note:empty{display:none}
+      .chart-note.warn{color:var(--amber-ink);font-weight:700}
+      /* 集運比價橫條 */
+      .best-summary{display:block}
+      .best-head{display:flex;gap:8px;align-items:flex-start}
+      .best-scope{font-size:12px;font-weight:900;color:var(--muted);margin:12px 0 8px}
+      .best-chart{display:flex;flex-direction:column;gap:9px}
+      .best-chart .bar-row{grid-template-columns:minmax(96px,132px) minmax(0,1fr) 128px}
+      .best-chart .bar-fill{background:#a9b8ab}
+      .best-chart .bar-row.is-best .bar-fill{background:var(--accent-2)}
+      .best-chart .bar-row.is-best .bar-label{color:var(--ink)}
+      .best-tag{display:inline-flex;align-items:center;gap:3px;background:#b7791f;color:#fff;
+        font-size:10.5px;font-weight:900;border-radius:999px;padding:2px 7px;margin-left:5px;vertical-align:1px}
+      .best-tag svg{width:10px;height:10px;margin:0;color:#fff}
+      .best-ex-line{margin-top:10px}
+      /* 袋尺寸 */
+      .bag-left,.bag-right{margin-bottom:0;min-width:0}
+      .bag-left .bag-plans{grid-template-columns:1fr}
+      .bag-left .fields.bag-fields{grid-template-columns:repeat(3,1fr)}
+      .bag-right{position:sticky;top:18px}
+      .bag-right .stage{min-height:380px}
+      @media (max-width:1120px){
+        .conv-grid,.price-grid,.bag-grid{grid-template-columns:1fr}
+        .conv-right,.bag-right{position:static}
+        .bag-left .bag-plans{grid-template-columns:1fr 1fr}
+      }
+      @media (max-width:900px){
+        .app-shell{grid-template-columns:1fr;gap:14px;padding:10px 10px 32px}
+        .side-nav{position:static;height:auto;overflow:visible;
+          padding:14px 12px 12px;gap:12px;border-radius:16px}
+        .side-nav h1{font-size:21px;margin-bottom:3px}
+        .side-nav .lede{font-size:12.5px}
+        .side-nav .chips{display:none}
+        .side-nav .tabs{flex-direction:row;gap:7px}
+        .side-nav .tab{flex:1;flex-direction:column;justify-content:center;text-align:center;
+          gap:3px;padding:8px 4px;min-height:60px}
+        .side-nav .tab svg{width:21px;height:21px}
+        .side-nav .tab .tt{font-size:14.5px;white-space:normal}
+        .side-nav .tab .ts{display:none}
+        .side-nav .theme-box{margin:0;padding-top:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+        .side-nav .theme-box .tl{margin:0}
+        .side-nav .theme-btn{min-height:44px;padding:5px 10px 5px 7px}
+      }
+      @media (max-width:560px){
+        .kpi-row{grid-template-columns:1fr 1fr 1fr;gap:8px}
+        .kpi-card{padding:11px 10px 9px}
+        .kpi-k{font-size:11.5px}
+        .kpi-v{font-size:19px}
+        .kpi-note{font-size:11px}
+        .bar-row{grid-template-columns:82px minmax(0,1fr) 96px;gap:8px}
+        .best-chart .bar-row{grid-template-columns:88px minmax(0,1fr) 104px}
+        .bar-label{font-size:12.5px}
+        .bar-value{font-size:12.5px}
+        .bag-left .bag-plans{grid-template-columns:1fr}
+        .bag-left .fields.bag-fields{grid-template-columns:1fr}
+        .bag-right .stage{min-height:300px}
+        .result-num{font-size:46px}
+        .card{padding:16px}
+      }
+      @media (prefers-reduced-motion: reduce){
+        .bar-fill{transition:none}
+      }
     </style>
   </head>
   <body>
-    <div class="wrap">
-      <div class="head-row">
+    <div class="wrap app-shell">
+      <aside class="side-nav" aria-label="主導覽">
+<div class="head-row">
         <div>
           <h1>POF 熱縮膜內部作業台</h1>
           <p class="lede">尺寸換算和定價試算放在一起：先秤重算出一包幾張，再接著算成本、售價和利潤，同尺寸資料兩邊互相帶入。</p>
         </div>
-        <div class="theme-box">
-          <div class="tl"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>佈景主題</div>
-          <div class="theme-btns" role="group" aria-label="佈景主題配色">
-            <button type="button" class="theme-btn" data-theme-set="forest" aria-pressed="true"><span class="dot" style="background:#14684a"></span><span class="dot dot2" style="background:#b7791f"></span>翠綠</button>
-            <button type="button" class="theme-btn" data-theme-set="ocean" aria-pressed="false"><span class="dot" style="background:#0f6396"></span><span class="dot dot2" style="background:#c25e3e"></span>海洋</button>
-            <button type="button" class="theme-btn" data-theme-set="clay" aria-pressed="false"><span class="dot" style="background:#b04a24"></span><span class="dot dot2" style="background:#66713f"></span>暖陶</button>
-          </div>
-        </div>
+        
       </div>
-      <div class="chips">
-        <span class="chip"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>內部人員使用</span>
-        <span class="chip"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5 17.5 17.5"/><path d="m21 21-1-1"/><path d="m3 3 1 1"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/></svg>一包 <b>500g</b></span>
-        <span class="chip"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3m0 12v3M5.6 5.6l2.2 2.2m8.4 8.4 2.2 2.2M3 12h3m12 0h3M5.6 18.4l2.2-2.2m8.4-8.4 2.2-2.2"/></svg>誤差 <b>±5 張</b></span>
-        <span class="chip"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><b>實測優先</b>，沒實測才用自動換算</span>
-      </div>
-
-      <!-- Tabs -->
-      <div class="tabs" role="tablist" aria-label="功能分頁">
+        <!-- Tabs -->
+<div class="tabs" role="tablist" aria-label="功能分頁">
         <button type="button" class="tab active" id="tabBtnConv" role="tab" aria-selected="true" aria-controls="panelConv">
           <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 8.7 15.3 2.7a1 1 0 0 0-1.4 0l-11.2 11.2a1 1 0 0 0 0 1.4l6 6a1 1 0 0 0 1.4 0L21.3 10a1 1 0 0 0 0-1.3Z"/><path d="m7.5 10.5 2 2"/><path d="m10.5 7.5 2 2"/><path d="m13.5 4.5 2 2"/></svg>
           <span><span class="tt">尺寸換算</span><span class="ts">秤重 → 一包張數 · 對照表</span></span>
@@ -775,14 +915,36 @@
           <span><span class="tt">POF 袋尺寸</span><span class="ts">產品長寬高 → 袋子尺寸 · 3D 模擬</span></span>
         </button>
       </div>
-
-      <!-- ============ Panel: conversion ============ -->
+<div class="chips">
+        <span class="chip"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>內部人員使用</span>
+        <span class="chip"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5 17.5 17.5"/><path d="m21 21-1-1"/><path d="m3 3 1 1"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/></svg>一包 <b>500g</b></span>
+        <span class="chip"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3m0 12v3M5.6 5.6l2.2 2.2m8.4 8.4 2.2 2.2M3 12h3m12 0h3M5.6 18.4l2.2-2.2m8.4-8.4 2.2-2.2"/></svg>誤差 <b>±5 張</b></span>
+        <span class="chip"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><b>實測優先</b>，沒實測才用自動換算</span>
+      </div>
+<div class="theme-box">
+          <div class="tl"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>佈景主題</div>
+          <div class="theme-btns" role="group" aria-label="佈景主題配色">
+            <button type="button" class="theme-btn" data-theme-set="forest" aria-pressed="true"><span class="dot" style="background:#14684a"></span><span class="dot dot2" style="background:#b7791f"></span>翠綠</button>
+            <button type="button" class="theme-btn" data-theme-set="ocean" aria-pressed="false"><span class="dot" style="background:#0f6396"></span><span class="dot dot2" style="background:#c25e3e"></span>海洋</button>
+            <button type="button" class="theme-btn" data-theme-set="clay" aria-pressed="false"><span class="dot" style="background:#b04a24"></span><span class="dot dot2" style="background:#66713f"></span>暖陶</button>
+          </div>
+        </div>
+      </aside>
+      <main class="workspace">
+<!-- ============ Panel: conversion ============ -->
       <div id="panelConv" role="tabpanel" aria-labelledby="tabBtnConv">
-      <ol class="guide" aria-label="操作步驟"><li><span class="g-num" aria-hidden="true">1</span>輸入尺寸與秤重</li><li class="g-arrow" aria-hidden="true">→</li><li><span class="g-num" aria-hidden="true">2</span>看右邊一包張數</li><li class="g-arrow" aria-hidden="true">→</li><li><span class="g-num" aria-hidden="true">3</span>複製結果，或帶入定價</li></ol>
-      <!-- Calculator -->
-      <section class="card" aria-label="換算器">
+      <ol class="guide" aria-label="操作步驟"><li><span class="g-num" aria-hidden="true">1</span>輸入尺寸與秤重</li><li class="g-arrow" aria-hidden="true">→</li><li><span class="g-num" aria-hidden="true">2</span>看即時一包張數</li><li class="g-arrow" aria-hidden="true">→</li><li><span class="g-num" aria-hidden="true">3</span>複製結果，或帶入定價</li></ol>
+      
+      
+
+      
+      
+
+      <div class="conv-grid">
+        <div class="conv-left">
+<section class="card" aria-label="換算器">
         <div class="sec-head"><span class="sec-ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8"/><path d="M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h.01M16 19h.01"/></svg></span><h2>換算器</h2></div>
-        <p class="sub">輸入尺寸和秤重，右邊即時換算；系統會即時比對對照表，全新尺寸時「加入對照表」會閃爍提醒備存。</p>
+        <p class="sub">輸入尺寸和秤重，結果即時更新（右欄，手機在下方）；系統會即時比對對照表，全新尺寸時「加入對照表」會閃爍提醒備存。</p>
         <div class="calc-grid">
           <div>
             <div class="fields">
@@ -825,46 +987,16 @@
                 <span id="btnAddLabel">加入對照表</span>
                 <span class="new-badge" id="addNewBadge" hidden>全新 · 建議加入</span>
               </button>
-              <button class="btn primary" id="btnCopyCalc" type="button" title="複製這筆結果：尺寸、重量、張數三行格式">
-                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                複製這筆結果
-              </button>
-              <button class="btn alt2" id="btnToPrice" type="button" title="帶入定價：把這個尺寸帶到 POF 定價試算">
-                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-                帶入定價
-              </button>
+              
+              
               <button class="btn ghost" id="btnReset" type="button" title="重設：回到預設的 15 × 15 範例數值"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>重設</button>
             </div>
             <div class="size-hint exists" id="sizeHint" role="status" aria-live="polite" hidden></div>
           </div>
-          <div class="result-box" aria-live="polite">
-            <div class="result-main">
-              <span class="result-num" id="resMain">—</span>
-              <span class="result-unit">張 / 包</span>
-              <span class="badge auto" id="resBadge">自動換算</span>
-            </div>
-            <div class="result-range" id="resRange">—</div>
-            <div class="result-meta" id="resMeta">—</div>
-            <p class="result-note" id="resNote">還沒填實測，先用單張重量自動換算。</p>
-            <div class="weight-check ok" id="weightCheck" hidden></div>
-            <div class="detail-grid">
-              <div class="detail"><div class="k">單張重量</div><div class="v" id="resSingle">—</div></div>
-              <div class="detail"><div class="k">自動係數</div><div class="v" id="resCoef">—</div></div>
-              <div class="detail"><div class="k">理論張數（未打折）</div><div class="v" id="resTheory">—</div></div>
-              <div class="detail"><div class="k">換算張數（已打折）</div><div class="v" id="resConverted">—</div></div>
-              <div class="detail"><div class="k">實測係數</div><div class="v" id="resMCoef">—</div></div>
-              <div class="detail"><div class="k">主結果來源</div><div class="v" id="resSource" style="font-size:16px;padding-top:3px">—</div></div>
-            </div>
-            <div class="coef-wrap">
-              <div class="coef-track"><div class="coef-marker" id="coefMarker" style="left:0%"><span id="coefMarkerLabel">0.86</span></div></div>
-              <div class="coef-labels"><span>0.67g → 0.86</span><span>中間內插</span><span>1.00g → 1.00</span></div>
-            </div>
-          </div>
+          
         </div>
       </section>
-
-      <!-- Quick sizes -->
-      <section class="card" aria-label="常用尺寸">
+<section class="card" aria-label="常用尺寸">
         <div class="sec-head"><span class="sec-ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span><h2>常用尺寸</h2></div>
         <p class="sub">點一張卡片，就把那個尺寸和秤重帶進換算器；卡片右上角的 × 可以直接刪除那個尺寸。</p>
         <div class="sort-bar">
@@ -883,6 +1015,46 @@
         </div>
         <div class="quick-grid" id="quickGrid"></div>
       </section>
+        </div>
+        <div class="conv-right">
+          <section class="card result-card" aria-label="即時結果">
+            <div class="sec-head"><span class="sec-ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14v3"/><path d="M12 9v8"/><path d="M17 5v12"/></svg></span><h2>即時結果</h2></div>
+            <p class="sub">左欄改任何數字，這裡馬上跟著換算；複製與帶入定價固定在這張卡。</p>
+<div class="result-box" aria-live="polite">
+            <div class="result-main">
+              <span class="result-num" id="resMain">—</span>
+              <span class="result-unit">張 / 包</span>
+              <span class="badge auto" id="resBadge">自動換算</span>
+            </div>
+            <div class="result-range" id="resRange">—</div>
+            <div class="result-meta" id="resMeta">—</div>
+            <p class="result-note" id="resNote">還沒填實測，先用單張重量自動換算。</p>
+            <div class="weight-check ok" id="weightCheck" hidden></div>
+            <div class="detail-grid">
+              <div class="detail"><div class="k">單張重量</div><div class="v" id="resSingle">—</div></div>
+              <div class="detail"><div class="k">自動係數</div><div class="v" id="resCoef">—</div></div>
+              <div class="detail"><div class="k">理論張數（未打折）</div><div class="v" id="resTheory">—</div></div>
+              <div class="detail"><div class="k">換算張數（已打折）</div><div class="v" id="resConverted">—</div></div>
+              <div class="detail"><div class="k">實測係數</div><div class="v" id="resMCoef">—</div></div>
+              <div class="detail"><div class="k">主結果來源</div><div class="v" id="resSource" style="font-size:16px;padding-top:3px">—</div></div>
+            </div>
+            <div class="coef-title">自動係數位置（單張重量 → 係數）</div>
+            <div class="coef-wrap">
+              <div class="coef-track"><div class="coef-marker" id="coefMarker" style="left:0%"><span id="coefMarkerLabel">0.86</span></div></div>
+              <div class="coef-labels"><span>0.67g → 0.86</span><span>中間內插</span><span>1.00g → 1.00</span></div>
+            </div>
+          
+            <div class="result-actions"><button class="btn primary" id="btnCopyCalc" type="button" title="複製這筆結果：尺寸、重量、張數三行格式">
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                複製這筆結果
+              </button><button class="btn alt2" id="btnToPrice" type="button" title="帶入定價：把這個尺寸帶到 POF 定價試算">
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                帶入定價
+              </button></div>
+          </div>
+          </section>
+        </div>
+      </div>
 
       <!-- Table -->
       <section class="card" aria-label="對照表">
@@ -954,9 +1126,8 @@
       <div id="panelPrice" role="tabpanel" aria-labelledby="tabBtnPrice" hidden>
       <ol class="guide" aria-label="操作步驟"><li><span class="g-num" aria-hidden="true">1</span>搜尋或選取尺寸</li><li class="g-arrow" aria-hidden="true">→</li><li><span class="g-num" aria-hidden="true">2</span>確認單價、物流與售價</li><li class="g-arrow" aria-hidden="true">→</li><li><span class="g-num" aria-hidden="true">3</span>看利潤，複製報價</li></ol>
       <div class="price-grid">
-
-        <!-- Product & purchasing -->
-        <section class="card" aria-label="產品與進貨">
+<div class="price-left">
+<section class="card" aria-label="產品與進貨">
           <div class="sec-head"><span class="sec-ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span><h2>產品與進貨</h2></div>
           <p class="sub">先從資料庫選尺寸，單價和單重會自動帶入；資料庫沒有的新尺寸，搜尋後會先用面積推估參考值帶入，廠商回覆後再改正式價格。</p>
 
@@ -979,7 +1150,7 @@
               </div>
               <div class="seg-note" id="filmNote" hidden>低溫膜已自動加價 +0.025 RMB</div>
             </div>
-            <div class="pick-info" id="prodInfo">尚未選尺寸，可直接手動輸入單價與單重；在「尺寸換算」新增的尺寸也會出現在上方選單，選了就自動帶入單張重量。</div>
+            <div class="pick-info" id="prodInfo">尚未選尺寸：搜尋或選取尺寸後，單價與單重會自動帶入；資料庫沒有的新尺寸（例如搜尋 4040）會先用面積推估參考值帶入，廠商回覆後改成正式價格、按「儲存單價」記住。在「尺寸換算」新增的尺寸也會出現在上方選單，選了就自動帶入單張重量。</div>
             <div class="cross-ref" id="crossRef" hidden>
               <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
               <span id="crossRefText"></span>
@@ -1187,9 +1358,7 @@
             <div class="mini-meta"><span id="pTotalWeight">總重 7.0 kg</span><span id="pTotalInvest">總投入 NT$ 0</span></div>
           </div>
         </section>
-
-        <!-- Packaging & pricing -->
-        <section class="card" aria-label="銷售與包裝">
+<section class="card" aria-label="銷售與包裝">
           <div class="sec-head"><span class="sec-ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><h2>銷售與包裝</h2></div>
           <p class="sub">設定一包賣幾張、目標淨利和標準售價。</p>
 
@@ -1263,9 +1432,11 @@
             </div>
           </div>
         </section>
-
-        <!-- Dashboard -->
-        <div class="dash" aria-label="利潤儀表板">
+</div>
+<div class="price-right">
+<div class="kpi-row" aria-label="關鍵數字"><div class="kpi-card"><div class="kpi-k"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>每包成本（含稅）</div><div class="kpi-v" id="kpiCost">—</div><div class="kpi-note" id="kpiCostNote">—</div></div><div class="kpi-card"><div class="kpi-k"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r="1" fill="currentColor"/></svg>建議售價</div><div class="kpi-v" id="kpiSuggest">—</div><div class="kpi-note" id="kpiSuggestNote">—</div></div><div class="kpi-card"><div class="kpi-k"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg>預估毛利（每包）</div><div class="kpi-v" id="kpiProfit">—</div><div class="kpi-note" id="kpiProfitNote">—</div></div></div>
+<section class="card cost-chart-card" aria-label="成本組成圖表"><div class="sec-head"><span class="sec-ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14v3"/><path d="M12 9v8"/><path d="M17 5v12"/></svg></span><h2>成本組成（每包）</h2></div><p class="sub">五項加總就是上方「每包成本（含稅）」；改尺寸、單價、物流或等級，橫條與金額即時更新。</p><div id="costChart" class="bar-chart"></div><div class="chart-note" id="costChartNote"></div></section>
+<div class="dash" aria-label="利潤儀表板">
           <div class="dash-tiers">
             <div class="dt"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>客戶等級試算</div>
             <div class="tier-grid" id="tierGrid">
@@ -1319,16 +1490,20 @@
             </button>
           </div>
         </div>
-
-      </div>
+</div>
+</div>
       </div><!-- /panelPrice -->
 
       <!-- ============ Panel: POF bag size ============ -->
       <div id="panelBag" role="tabpanel" aria-labelledby="tabBtnBag" hidden>
       <ol class="guide" aria-label="操作步驟"><li><span class="g-num" aria-hidden="true">1</span>輸入產品長寬高</li><li class="g-arrow" aria-hidden="true">→</li><li><span class="g-num" aria-hidden="true">2</span>選袋子方案</li><li class="g-arrow" aria-hidden="true">→</li><li><span class="g-num" aria-hidden="true">3</span>看 3D 模擬，複製或帶入定價</li></ol>
-      <section class="card" aria-label="POF 袋尺寸計算">
+      
+
+      
+      <div class="bag-grid">
+<section class="card bag-left" aria-label="POF 袋尺寸計算">
         <div class="sec-head"><span class="sec-ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span><h2>產品尺寸 → 袋子尺寸</h2></div>
-        <p class="sub">輸入產品的長、寬、高（單位 mm），即時算出最合適的 POF 熱縮膜袋尺寸；選好方案後，下面有 3D 模擬可以看裝入和收縮的狀態。</p>
+        <p class="sub">輸入產品的長、寬、高（單位 mm），即時算出最合適的 POF 熱縮膜袋尺寸；選好方案後，右欄有 3D 模擬（手機在下方）可以看裝入和收縮的狀態。</p>
         <div class="fields bag-fields">
           <div class="field">
             <label for="bagL">產品長度 L</label>
@@ -1378,8 +1553,7 @@
           </article>
         </div>
       </section>
-
-      <section class="card" aria-label="3D 裝入模擬">
+<section class="card bag-right" aria-label="3D 裝入模擬">
         <div class="sec-head"><span class="sec-ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.466 7.5C15.643 4.237 13.952 2 12 2 9.239 2 7 6.477 7 12s2.239 10 5 10c.342 0 .677-.069 1-.2"/><path d="m15.194 13.707 3.814 1.86-1.86 3.814"/><path d="M19 15.57c-1.804.885-4.274 1.43-7 1.43-5.523 0-10-2.239-10-5s4.477-5 10-5c4.838 0 8.873 1.718 9.8 4"/></svg></span><h2>3D 裝入模擬</h2></div>
         <p class="sub">橘色實心的是產品、黃框是 POF 袋（產品外框為虛線、袋子為實線）。空袋是扁平的一片，只有邊線、底部是一條線、沒有底面；按播放看產品從開口滑入、把扁袋撐開，再收縮包緊、底部這時才變成面；也可以拖動進度拉桿停在任何狀態，拖動畫面可以旋轉視角。</p>
         <div class="stage" id="bagStage">
@@ -1394,9 +1568,11 @@
           <span class="bag-status" id="bagStatus">未裝入</span>
         </div>
       </section>
+      </div>
       </div><!-- /panelBag -->
 
       <footer>已儲存的單價與集運站資料會存在這台裝置的瀏覽器裡，重新整理後仍在；換算表的匯入與修改、其他定價數字只在這次開啟有效，重新整理會回到預設值；換算表匯出的 CSV / JSON 可以直接再匯回來。</footer>
+      </main>
     </div>
 
     <div class="toast" id="toast" role="status"></div>
@@ -2958,8 +3134,10 @@
           var kgTxt = String(parseFloat(totalKg.toFixed(2)));
           if (!data.list.length){
             box.hidden = false;
-            box.innerHTML = ICON_AWARD + "<span>以目前總重 <b>" + esc(kgTxt) + " kg</b> 計，這家目前沒有可比較的物流費率" +
-              (data.excluded.length ? "（" + esc(data.excluded.join("、")) + "）" : "") + "。</span>";
+            var fEmpty = activeForwarder();
+            box.innerHTML = '<div class="best-head">' + ICON_AWARD + "<span>以目前總重 <b>" + esc(kgTxt) + " kg</b> 計，只比目前集運站「" +
+              esc(fEmpty ? fEmpty.name : "") + "」內的方式：目前沒有可比較的物流費率" +
+              (data.excluded.length ? "（" + esc(data.excluded.join("、")) + "）" : "") + "。</span></div>";
             return;
           }
           var best = data.list[0];
@@ -2977,9 +3155,28 @@
           if (cur.known && cur.totalRmb - best.total > 0.005){
             curTxt = "；目前所選方式總物流費 ¥" + fmtPriceVal(cur.totalRmb) + "，比最划算貴 ¥" + fmtPriceVal(cur.totalRmb - best.total);
           }
+          /* 橫條圖：各方式總物流費由低到高，每條標 ¥ 與約 NT$，最划算加標記（不只靠顏色） */
+          var sorted = data.list.slice().sort(function(a, b){ return a.total - b.total; });
+          var maxShip = 0;
+          sorted.forEach(function(x){ if (x.total > maxShip) maxShip = x.total; });
+          var bars = sorted.map(function(x){
+            var isBest = Math.abs(x.total - best.total) < 1e-9;
+            var w = maxShip > 0 ? (x.total / maxShip * 100) : 0;
+            if (x.total > 0 && w < 2) w = 2;
+            return '<div class="bar-row' + (isBest ? " is-best" : "") + '">' +
+              '<div class="bar-label">' + esc(x.label) +
+                (isBest ? '<span class="best-tag">' + ICON_STAR + '最划算</span>' : "") + '</div>' +
+              '<div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:' + w.toFixed(1) + '%"></div></div>' +
+              '<div class="bar-value">¥' + esc(fmtPriceVal(x.total)) +
+                '<span class="bar-share">約 ' + esc(fmtMoney(x.total * P.rate)) + '</span></div>' +
+              '</div>';
+          }).join("");
+          var fNow2 = activeForwarder();
           box.hidden = false;
-          box.innerHTML = ICON_AWARD + "<span>以目前總重 <b>" + esc(kgTxt) + " kg</b> 計，這家最划算：<b>" + esc(best.label) + "</b>，總物流費 <b>¥" + esc(fmtPriceVal(best.total)) + "</b>（約 " + esc(fmtMoney(best.total * P.rate)) + "）" + esc(curTxt) +
-            (data.excluded.length ? '。<span class="best-ex">未列入比較：' + esc(data.excluded.join("、")) + "。</span>" : "。") + "</span>";
+          box.innerHTML = '<div class="best-head">' + ICON_AWARD + "<span>以目前總重 <b>" + esc(kgTxt) + " kg</b> 計，這家最划算：<b>" + esc(best.label) + "</b>，總物流費 <b>¥" + esc(fmtPriceVal(best.total)) + "</b>（約 " + esc(fmtMoney(best.total * P.rate)) + "）" + esc(curTxt) + "。</span></div>" +
+            '<div class="best-scope">集運比價橫條圖 · 只比目前集運站「' + esc(fNow2 ? fNow2.name : "") + '」內的方式（總物流費，低 → 高）</div>' +
+            '<div class="best-chart">' + bars + '</div>' +
+            (data.excluded.length ? '<div class="best-ex best-ex-line">未列入比較：' + esc(data.excluded.join("、")) + "。</div>" : "");
         }
 
         /* 單一級距的淨利試算（用目前成本參數，只換成交價折扣） */
@@ -3126,9 +3323,6 @@
         }
         function applySearchPick(pick){
           var sel = $("pProduct");
-          if (sel.value === pick.value && P.size) return;
-          sel.value = pick.value;
-          applyProductSelection(pick.value);
           var hint = $("searchHint");
           hint.className = "search-hint";
           hint.hidden = false;
@@ -3141,6 +3335,11 @@
             hint.innerHTML = "已帶入 <b>" + esc(dispSize(pick.label)) + "</b>，單價與單重已自動填入" +
               (getSavedPrice(pick.label) !== null ? "（單價為已儲存的 ¥" + esc(fmtPriceVal(savedFinalPrice(pick.label))) + "）" : "") + "。";
           }
+          /* 同尺寸已帶入就不再重套（避免蓋掉手動改好的值），但上方提示仍要更新成目前狀態，
+             例如推估尺寸儲存後重新搜尋，提示要改成已儲存單價 */
+          if (sel.value === pick.value && P.size) return;
+          sel.value = pick.value;
+          applyProductSelection(pick.value);
         }
         function updateSearchHint(matches, term){
           var hint = $("searchHint");
@@ -3150,9 +3349,10 @@
           matches.forEach(function(m){ if (m.exact) exacts.push(m); });
           hint.hidden = false;
           if (!matches.length){
-            /* 找不到要一眼看得到：琥珀色提示框，寫出使用者實際打的字，不再只有一行小字 */
+            /* 走到這裡代表輸入完全無法解析成尺寸（能解析的新尺寸已先用推估帶入）：
+               琥珀色提示框寫出使用者實際打的字，並給正確格式範例 */
             hint.className = "search-hint alert";
-            hint.innerHTML = "找不到「<b>" + esc(raw) + "</b>」這個尺寸，請確認輸入是否正確，或直接在下方手動輸入單價與單重。";
+            hint.innerHTML = "看不懂「<b>" + esc(raw) + "</b>」這個尺寸，請輸入寬×長，例如 4040 或 40x40；資料庫沒有的新尺寸會先用面積推估參考值帶入，也可以直接在下方手動輸入單價與單重。";
           } else if (exacts.length > 1){
             hint.className = "search-hint pick";
             hint.innerHTML = "「<b>" + esc(raw) + "</b>」可能對應 " +
@@ -3174,6 +3374,26 @@
           var sizeStr = fmtDim(w) + "*" + fmtDim(h);
           if (findProduct(sizeStr) || findRow(w, h) >= 0 || getSavedPrice(sizeStr) !== null) return null;
           return {w:w, h:h, size:sizeStr};
+        }
+        /* 裸數字新尺寸（如 4040、2528）：產生所有寬×長切分候選，排除有前導零或任一邊為 0 的切法，
+           選兩邊較均衡（長寬比最接近 1）的一組當新尺寸（4040→40×40、2528→25×28、541→5×41）。
+           切分若對上已知尺寸，會先被完全吻合挑走（見 pickFromMatches），不會走到這裡；
+           呼叫端也只在完全沒有符合項目時才用它，部分符合的搜尋行為不變。 */
+        function parseBareDigitSize(term){
+          if (!/^\d{2,}$/.test(term || "")) return null;
+          var best = null;
+          for (var i = 1; i < term.length; i++){
+            var a = term.slice(0, i), b = term.slice(i);
+            if ((a.length > 1 && a.charAt(0) === "0") || (b.length > 1 && b.charAt(0) === "0")) continue;
+            var w = parseFloat(a), h = parseFloat(b);
+            if (!(w > 0) || !(h > 0) || w > 1000 || h > 1000) continue;
+            var ratio = Math.max(w, h) / Math.min(w, h);
+            if (!best || ratio < best.ratio) best = {w:w, h:h, ratio:ratio};
+          }
+          if (!best) return null;
+          var sizeStr = fmtDim(best.w) + "*" + fmtDim(best.h);
+          if (findProduct(sizeStr) || findRow(best.w, best.h) >= 0 || getSavedPrice(sizeStr) !== null) return null;
+          return {w:best.w, h:best.h, size:sizeStr};
         }
         function applyUnknownSize(unk){
           /* 同一個新尺寸已帶入過就不再重套，避免使用者手動改好的值被搜尋欄的後續輸入覆寫 */
@@ -3198,7 +3418,7 @@
           if (!pick && forceFirst && matches.length === 1) pick = matches[0];
           if (pick){ applySearchPick(pick); return; }
           if (!term) return;
-          var unk = parseUnknownSize(term);
+          var unk = parseUnknownSize(term) || (!matches.length ? parseBareDigitSize(term) : null);
           if (unk && (forceFirst || !matches.length)){ applyUnknownSize(unk); return; }
           updateSearchHint(matches, term);
           if (matches.length > 1) $("pProduct").focus();
@@ -3350,6 +3570,64 @@
           }
         }
 
+
+        /* KPI 大數字卡＋成本組成橫條圖：金額全部取自 calcPricing 的既有結果，
+           五項（單價／物流／台灣運費／平台費／稅金）加總＝報價的「成本含稅」，
+           不另算一套公式。 */
+        function renderKpiAndCostChart(c){
+          var taxIn = P.includeTax ? c.taxAmt : 0;
+          var items = [
+            {label:"進貨單價", sub:"¥" + finalRmb().toFixed(3) + " × " + fmtInt(P.sellQty) + " 張",
+             value: finalRmb() * P.rate * P.sellQty, cls:"c1"},
+            {label:"國際物流", sub: c.ship.known ? ("¥" + c.shipRmbPerSheet.toFixed(2) + " / 張攤提") : "未含（見下方說明）",
+             value: c.shipRmbPerSheet * P.rate * P.sellQty, cls:"c2"},
+            {label:"台灣運費", sub:"每包固定", value: P.localShip, cls:"c3"},
+            {label:"平台費", sub: fmtDim(P.fee) + "%", value: c.feeAmt, cls:"c5"},
+            {label:"營業稅", sub: P.includeTax ? (fmtDim(P.tax) + "% 內含") : "未稅模式不計入",
+             value: taxIn, cls:"c4"}
+          ];
+          var total = 0, maxV = 0;
+          items.forEach(function(it){
+            if (!isFinite(it.value) || it.value < 0) it.value = 0;
+            total += it.value;
+            if (it.value > maxV) maxV = it.value;
+          });
+          $("kpiCost").textContent = fmtMoney(total);
+          $("kpiCostNote").textContent = "每包 " + fmtInt(P.sellQty) + " 張" +
+            (c.ship.known ? " · 含運費、稅金、平台費" : " · 未含國際物流費");
+          $("kpiSuggest").textContent = fmtMoney(c.suggested);
+          $("kpiSuggestNote").textContent = isFinite(c.suggested)
+            ? ("目標淨利 " + fmtDim(P.margin) + "% · 左欄可一鍵套用")
+            : "目標淨利過高，無法計算";
+          var kp = $("kpiProfit");
+          kp.textContent = fmtMoney(c.profit);
+          kp.className = "kpi-v " + (c.profit > 0 ? "pos" : "neg");
+          $("kpiProfitNote").textContent = "淨利率 " +
+            (isFinite(c.marginPct) ? c.marginPct.toFixed(1) + "%" : "—") +
+            " · 成交價 " + fmtMoney(c.effective);
+          var rows = items.map(function(it){
+            var w = maxV > 0 ? (it.value / maxV * 100) : 0;
+            if (it.value > 0 && w < 2) w = 2;
+            var share = total > 0 ? (it.value / total * 100).toFixed(1) + "%" : "—";
+            return '<div class="bar-row">' +
+              '<div class="bar-label">' + esc(it.label) + '<span class="bar-sub">' + esc(it.sub) + '</span></div>' +
+              '<div class="bar-track" aria-hidden="true"><div class="bar-fill ' + it.cls + '" style="width:' + w.toFixed(1) + '%"></div></div>' +
+              '<div class="bar-value">' + esc(fmtMoney(it.value)) + '<span class="bar-share">佔 ' + share + '</span></div>' +
+              '</div>';
+          }).join("");
+          $("costChart").innerHTML = rows;
+          var note = $("costChartNote");
+          if (!c.ship.known){
+            note.className = "chart-note warn";
+            note.textContent = (P.ship === "sea" && activeForwarder() && activeForwarder().seaQuoteOnly)
+              ? "海運待人工報價：國際物流未計入，成本含稅也未含海運費。"
+              : "這家集運站未設定此物流費率：國際物流未計入，成本含稅也未含該物流費。";
+          } else {
+            note.className = "chart-note";
+            note.textContent = "合計 " + fmtMoney(total) + "，與報價複製的「成本含稅」相同。";
+          }
+        }
+
         function renderPricing(){
           var c = calcPricing();
           /* 單價欄位：數值沒變就不回寫，避免把使用者輸入的 0.035 這種三位小數改掉；
@@ -3471,6 +3749,7 @@
           $("pAutoQty").textContent = fmtInt(P.sellQty) + " 張";
           renderShipUI(c);
           renderBestShip();
+          renderKpiAndCostChart(c);
           renderCrossRef();
           updateSavePriceUI();
         }
@@ -3488,7 +3767,7 @@
           var matches = renderProductOptions();
           var pick = pickFromMatches(matches, term);
           if (pick){ applySearchPick(pick); return; }
-          var unk = parseUnknownSize(term);
+          var unk = parseUnknownSize(term) || (!matches.length ? parseBareDigitSize(term) : null);
           if (unk && !matches.length){ applyUnknownSize(unk); return; }
           updateSearchHint(matches, term);
         });
@@ -3555,7 +3834,7 @@
             flashInput($("pRmb"));
             flashInput($("pWeight"));
           } else {
-            $("prodInfo").textContent = "尚未選尺寸，可直接手動輸入單價與單重；在「尺寸換算」新增的尺寸也會出現在上方選單，選了就自動帶入單張重量。";
+            $("prodInfo").textContent = "尚未選尺寸：搜尋或選取尺寸後，單價與單重會自動帶入；資料庫沒有的新尺寸（例如搜尋 4040）會先用面積推估參考值帶入，廠商回覆後改成正式價格、按「儲存單價」記住。在「尺寸換算」新增的尺寸也會出現在上方選單，選了就自動帶入單張重量。";
             setSrcTag("pRmbSrc", null);
             setSrcTag("pWeightSrc", null);
           }
@@ -3592,12 +3871,17 @@
           var v = num($("pRmb").value);
           if (!isFinite(v)){ toast("請先輸入單價"); return; }
           var isUpdate = getSavedPrice(P.size) !== null;
+          var weightWasEst = est.weightActive;
           P.rmbBase = v - (P.film === "low_temp" ? 0.025 : 0);
           savedPrices[P.size] = P.rmbBase;
           lsSet(LS_PRICES_KEY, savedPrices);
           /* 存下來就變成已儲存單價，推估狀態結束（邊際輸入收起）；選單同步出現這個尺寸 */
           clearEstimate();
           setSrcTag("pRmbSrc", "saved", "由已儲存單價帶入（" + dispSize(P.size) + "）");
+          if (!findProduct(P.size)){
+            $("prodInfo").innerHTML = "已儲存 <b>" + esc(dispSize(P.size)) + "</b> 的單價 <b>¥" + esc(fmtPriceVal(v)) + "</b>，下次搜尋或選取會自動帶入" +
+              (weightWasEst ? "；單張重量仍是面積推估參考值，有實測值可直接修改。" : "。");
+          }
           renderProductOptions();
           renderPricing();
           toast((isUpdate ? "已更新 " : "已儲存 ") + dispSize(P.size) + " 的單價 ¥" + fmtPriceVal(v));
@@ -3611,6 +3895,9 @@
           est.offered = !findProduct(P.size);
           renderEstMargin();
           setSrcTag("pRmbSrc", "manual", "手動輸入");
+          if (!findProduct(P.size)){
+            $("prodInfo").innerHTML = "已清除 <b>" + esc(dispSize(P.size)) + "</b> 的已儲存單價，欄位值保留為手動輸入；重新搜尋這個尺寸會再給面積推估參考值。";
+          }
           renderProductOptions();
           renderPricing();
           toast("已清除 " + dispSize(P.size) + " 的已儲存單價");
@@ -4261,8 +4548,10 @@
            舞台下方不放任何平面（無地面、無陰影貼圖），避免被誤看成袋子的底面。
            進度 0–0.55：產品從開口滑入；0.55–1：袋子收縮包緊產品。比例依輸入與所選方案即時對應。 */
         var B3 = {
-          ok:false, dims:null, progress:0, playing:false, raf:0, lastTs:0,
-          rotX:0.42, rotY:-0.62, dragging:false, lastX:0, lastY:0, lastInteract:0,
+          ok:false, dims:null, progress:0, targetProgress:0, playing:false, raf:0, lastTs:0,
+          rotX:0.42, rotY:-0.62, targetRotX:0.42, targetRotY:-0.62,
+          camDist:0, targetCamDist:0, labelKey:"", lastStatus:"", lastSlider:-1,
+          dragging:false, lastX:0, lastY:0, lastInteract:0,
           sliderActive:false, prodKey:"",
           recording:false, recorder:null, recStream:null, recChunks:[],
           recMime:"", recIsMp4:false, recFilename:"", recStopTimer:0,
@@ -4287,10 +4576,45 @@
           line.renderOrder = 4;
           return line;
         }
-        function setDimLine(line, pts){
+        function setDimLine(line, x1,y1,z1, x2,y2,z2, x3,y3,z3, x4,y4,z4, x5,y5,z5, x6,y6,z6){
           var a = line.geometry.getAttribute("position");
-          for (var i = 0; i < 6; i++) a.setXYZ(i, pts[i][0], pts[i][1], pts[i][2]);
+          a.setXYZ(0, x1, y1, z1); a.setXYZ(1, x2, y2, z2);
+          a.setXYZ(2, x3, y3, z3); a.setXYZ(3, x4, y4, z4);
+          a.setXYZ(4, x5, y5, z5); a.setXYZ(5, x6, y6, z6);
           a.needsUpdate = true;
+        }
+        /* 標籤輔助引導線＋錨點圓點：畫在 3D 場景內（THREE.Line／小球），
+           匯出 MP4 時跟標籤一起錄進去；depthTest 關閉，旋轉到任何角度都看得到指向哪條邊 */
+        function makeLeaderLine(){
+          var geo = new THREE.BufferGeometry();
+          geo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(6), 3));
+          var line = new THREE.Line(geo, new THREE.LineBasicMaterial({
+            color:0xf5c542, transparent:true, opacity:0.85, depthTest:false, depthWrite:false}));
+          line.frustumCulled = false;
+          line.renderOrder = 15;
+          return line;
+        }
+        function makeAnchorDot(){
+          var dot = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 10),
+            new THREE.MeshBasicMaterial({color:0xffdf6b, transparent:true, opacity:0.95, depthTest:false, depthWrite:false}));
+          dot.frustumCulled = false;
+          dot.renderOrder = 16;
+          return dot;
+        }
+        /* 標籤取景約束：標籤中心 = 錨點（模型座標 mm）＋鏡頭空間偏移（dx/dy 為舞台半寬／半高比例），
+           回傳讓標籤整塊留在舞台內所需的最小相機距離；f 為標籤高度佔相機距離比例 */
+        function bagLabelFitDist(axMm, ayMm, azMm, dx, dy, f, aspect, envCY, envCZ, tanH, tanV){
+          var u = 0.01;
+          var p = B3.tmpP.set(axMm * u, (ayMm - envCY) * u, (azMm - envCZ) * u)
+                         .applyMatrix4(B3.defRotM).multiplyScalar(B3.modelScale);
+          var x = p.dot(B3.camRight), y = p.dot(B3.camUp), zc = p.dot(B3.camDir);
+          var limX = 0.93 - f * aspect / (2 * tanH);
+          var limY = 0.93 - f / (2 * tanV);
+          return Math.max(
+            ( x + limX * tanH * zc) / (tanH * Math.max(limX - dx, 0.05)),
+            (-x + limX * tanH * zc) / (tanH * Math.max(limX + dx, 0.05)),
+            ( y + limY * tanV * zc) / (tanV * Math.max(limY - dy, 0.05)),
+            (-y + limY * tanV * zc) / (tanV * Math.max(limY + dy, 0.05)));
         }
         /* 尺寸標籤改用 Three.js Sprite（CanvasTexture 畫文字）直接畫進 WebGL 畫布：
            captureStream 只錄得到畫布本身，HTML 浮層不會進影片，Sprite 才會跟著錄進去。
@@ -4352,6 +4676,9 @@
         function syncBagLabels(){
           var d = B3.dims;
           if (!d || !B3.lblOpenObj) return;
+          var key = d.opening + "|" + d.len;
+          if (B3.labelKey === key) return;
+          B3.labelKey = key;
           setBagLabelText(B3.lblOpenObj, "開口 " + fmtMm(d.opening) + " mm");
           setBagLabelText(B3.lblLenObj, "長邊 " + fmtMm(d.len) + " mm");
           setBagLabelText(B3.lblInObj, "產品由此裝入 →");
@@ -4366,20 +4693,32 @@
           if (!wrap.clientWidth || !wrap.clientHeight) return;
           var renderer, scene, camera;
           try {
-            renderer = new THREE.WebGLRenderer({antialias:true});
+            renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:"high-performance"});
             renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+            if (THREE.sRGBEncoding) renderer.outputEncoding = THREE.sRGBEncoding;
+            if (THREE.ACESFilmicToneMapping){
+              renderer.toneMapping = THREE.ACESFilmicToneMapping;
+              renderer.toneMappingExposure = 1.08;
+            }
             renderer.setSize(wrap.clientWidth, wrap.clientHeight);
             wrap.appendChild(renderer.domElement);
             scene = new THREE.Scene();
             scene.background = new THREE.Color(0x182420);
-            camera = new THREE.PerspectiveCamera(38, wrap.clientWidth / wrap.clientHeight, 0.1, 100);
-            camera.position.set(6.6, 4.8, 7.6);
-            camera.lookAt(0, 0.85, 0);
-            scene.add(new THREE.AmbientLight(0xffffff, 0.55));
-            var dl = new THREE.DirectionalLight(0xfff1d6, 0.95);
+            /* FOV 40 度接近真實視角；距離依尺寸自動取景（見 applyBagFrame），旋轉中心在模型中心 */
+            camera = new THREE.PerspectiveCamera(40, wrap.clientWidth / wrap.clientHeight, 0.1, 80);
+            B3.camDir = new THREE.Vector3(0.58, 0.42, 0.70).normalize();
+            /* 相機方向固定（只改距離），鏡頭右／上軸是常數；defRotM 是預設視角的模型旋轉，
+               自動取景用它投影包絡，拖動旋轉時相機距離不跟著縮放 */
+            B3.camRight = new THREE.Vector3(0, 1, 0).cross(B3.camDir).normalize();
+            B3.camUp = new THREE.Vector3().crossVectors(B3.camDir, B3.camRight);
+            B3.defRotM = new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(0.42, -0.62, 0));
+            camera.position.copy(B3.camDir).multiplyScalar(11);
+            camera.lookAt(0, 0, 0);
+            scene.add(new THREE.HemisphereLight(0xe6f2e8, 0x1c2620, 0.55));
+            var dl = new THREE.DirectionalLight(0xfff1d6, 1.05);
             dl.position.set(4, 7, 3);
             scene.add(dl);
-            var dl2 = new THREE.DirectionalLight(0xa8d4f0, 0.35);
+            var dl2 = new THREE.DirectionalLight(0xa8d4f0, 0.4);
             dl2.position.set(-5, 3, -4);
             scene.add(dl2);
             /* 不畫任何地面／圓盤／格線／陰影平面：舞台只留乾淨的深色底（scene.background），
@@ -4391,23 +4730,27 @@
             return;
           }
           var model = new THREE.Group();
-          /* 模型整體抬高、浮在舞台中央，下方完全留空、沒有任何平面 */
-          model.position.y = 0.8;
+          /* inner 把整體包絡（袋子＋產品起始位置）中心移到原點，旋轉中心就是模型中心；
+             下方完全留空、沒有任何平面 */
+          var inner = new THREE.Group();
+          model.add(inner);
           scene.add(model);
           var prod = new THREE.Mesh(
             new THREE.BoxGeometry(1, 1, 1),
-            new THREE.MeshStandardMaterial({color:0xd97c2e, roughness:0.55, metalness:0.05})
+            new THREE.MeshStandardMaterial({color:0xd97c2e, roughness:0.62, metalness:0.02})
           );
           var prodEdges = new THREE.LineSegments(
             new THREE.EdgesGeometry(prod.geometry),
-            new THREE.LineDashedMaterial({color:0xffcf87, dashSize:0.09, gapSize:0.06})
+            new THREE.LineDashedMaterial({color:0xffcf87, dashSize:0.045, gapSize:0.03})
           );
           prod.add(prodEdges);
-          model.add(prod);
+          prodEdges.computeLineDistances();
+          inner.add(prod);
           var bagGroup = new THREE.Group();
           var bagMesh = new THREE.Mesh(
             new THREE.BoxGeometry(1, 1, 1),
-            new THREE.MeshPhongMaterial({color:0xffe9a8, transparent:true, opacity:0.2, side:THREE.DoubleSide, depthWrite:false, shininess:90})
+            new THREE.MeshPhysicalMaterial({color:0xffe9a8, transparent:true, opacity:0.2, side:THREE.DoubleSide,
+              depthWrite:false, roughness:0.16, metalness:0, clearcoat:0.65, clearcoatRoughness:0.25})
           );
           bagMesh.renderOrder = 2;
           var bagEdges = new THREE.LineSegments(
@@ -4426,30 +4769,36 @@
           bagGroup.add(bagMesh);
           bagGroup.add(bagEdges);
           bagGroup.add(rim);
-          model.add(bagGroup);
+          inner.add(bagGroup);
           var lineOpen = makeDimLine();
           var lineLen = makeDimLine();
-          model.add(lineOpen);
-          model.add(lineLen);
+          inner.add(lineOpen);
+          inner.add(lineLen);
           var aOpen = new THREE.Object3D();
           var aLen = new THREE.Object3D();
           var aIn = new THREE.Object3D();
-          model.add(aOpen);
-          model.add(aLen);
-          model.add(aIn);
+          inner.add(aOpen);
+          inner.add(aLen);
+          inner.add(aIn);
           var lblOpenObj = createBagLabel("#ffe9a8", "rgba(245,197,66,0.95)", 0.74);
           var lblLenObj = createBagLabel("#ffe9a8", "rgba(245,197,66,0.95)", 0.74);
           var lblInObj = createBagLabel("#ffd9a0", "rgba(255,217,160,0.9)", 0.60);
-          /* 標籤 Sprite 掛在場景層（不掛 model）：位置每幀由錨點世界座標換算，
-             「裝入」標籤再用鏡頭空間固定往左下偏移，任何旋轉角度都不會跟「開口」標籤疊在一起 */
+          /* 標籤 Sprite 掛在場景層（不掛 model）：錨點落在被標示的邊上（圓點），
+             標籤中心由錨點往模型外側的鏡頭空間方向偏移（開口往上、長邊往右下、裝入往左下），
+             中間畫引導線連回錨點；三個方向不同，旋轉時也不會擠在中心互相重疊 */
           scene.add(lblOpenObj.sprite);
           scene.add(lblLenObj.sprite);
           scene.add(lblInObj.sprite);
+          var leadOpen = makeLeaderLine(), leadLen = makeLeaderLine(), leadIn = makeLeaderLine();
+          var dotOpen = makeAnchorDot(), dotLen = makeAnchorDot(), dotIn = makeAnchorDot();
+          scene.add(leadOpen); scene.add(leadLen); scene.add(leadIn);
+          scene.add(dotOpen); scene.add(dotLen); scene.add(dotIn);
+          B3.leadOpen = leadOpen; B3.leadLen = leadLen; B3.leadIn = leadIn;
+          B3.dotOpen = dotOpen; B3.dotLen = dotLen; B3.dotIn = dotIn;
           B3.tmpV = new THREE.Vector3();
-          B3.tmpR = new THREE.Vector3();
-          B3.tmpU = new THREE.Vector3();
+          B3.tmpP = new THREE.Vector3();
           B3.renderer = renderer; B3.scene = scene; B3.camera = camera; B3.shadow = shadow;
-          B3.model = model; B3.prod = prod; B3.prodEdges = prodEdges;
+          B3.model = model; B3.inner = inner; B3.prod = prod; B3.prodEdges = prodEdges;
           B3.bagGroup = bagGroup; B3.bagMesh = bagMesh;
           B3.lineOpen = lineOpen; B3.lineLen = lineLen;
           B3.aOpen = aOpen; B3.aLen = aLen; B3.aIn = aIn;
@@ -4459,6 +4808,7 @@
           if (document.fonts && document.fonts.ready){
             document.fonts.ready.then(function(){
               [lblOpenObj, lblLenObj, lblInObj].forEach(function(o){ o.force = true; });
+              B3.labelKey = "";
               syncBagLabels();
               if (B3.ok) applyBagFrame();
             });
@@ -4474,8 +4824,8 @@
           });
           cv.addEventListener("pointermove", function(e){
             if (!B3.dragging) return;
-            B3.rotY += (e.clientX - B3.lastX) * 0.0055;
-            B3.rotX = Math.min(1.25, Math.max(0.08, B3.rotX + (e.clientY - B3.lastY) * 0.004));
+            B3.targetRotY += (e.clientX - B3.lastX) * 0.0055;
+            B3.targetRotX = Math.min(1.25, Math.max(0.08, B3.targetRotX + (e.clientY - B3.lastY) * 0.004));
             B3.lastX = e.clientX; B3.lastY = e.clientY;
             B3.lastInteract = performance.now();
           });
@@ -4492,18 +4842,23 @@
           B3.camera.updateProjectionMatrix();
         }
         window.addEventListener("resize", resizeBag3D);
+        if (window.ResizeObserver){
+          var bagRO = new ResizeObserver(function(){
+            var wrap = $("bagCanvasWrap");
+            if (!B3.ok || !wrap.clientWidth || !wrap.clientHeight) return;
+            var size = B3.renderer.getSize(new THREE.Vector2());
+            if (Math.abs(size.x - wrap.clientWidth) > 1 || Math.abs(size.y - wrap.clientHeight) > 1){
+              resizeBag3D();
+              if (!$("panelBag").hidden) applyBagFrame();
+            }
+          });
+          bagRO.observe($("bagCanvasWrap"));
+        }
+        /* 幾何只建立一次（單位立方體），尺寸變化只改 scale：
+           產品與袋子共用同一個 mm→場景單位 u=0.01，三軸同比例，不拉伸任一軸 */
         function bag3dSetProduct(d){
-          var key = d.L + "|" + d.W + "|" + d.H;
-          if (B3.prodKey === key) return;
-          B3.prodKey = key;
           var u = 0.01;
-          var geo = new THREE.BoxGeometry(d.W * u, d.H * u, d.L * u);
-          B3.prod.geometry.dispose();
-          B3.prod.geometry = geo;
-          var eg = new THREE.EdgesGeometry(geo);
-          B3.prodEdges.geometry.dispose();
-          B3.prodEdges.geometry = eg;
-          B3.prodEdges.computeLineDistances();
+          B3.prod.scale.set(d.W * u, d.H * u, d.L * u);
         }
         function bagPhase(){
           var p = B3.progress;
@@ -4534,18 +4889,26 @@
           if (!d || !d.valid){
             B3.model.visible = false;
             if (B3.shadow) B3.shadow.visible = false;
-            if (B3.sprOpen){ B3.sprOpen.visible = false; B3.sprLen.visible = false; B3.sprIn.visible = false; }
+            if (B3.sprOpen){
+              B3.sprOpen.visible = false; B3.sprLen.visible = false; B3.sprIn.visible = false;
+              B3.leadOpen.visible = false; B3.leadLen.visible = false; B3.leadIn.visible = false;
+              B3.dotOpen.visible = false; B3.dotLen.visible = false; B3.dotIn.visible = false;
+            }
             B3.renderer.render(B3.scene, B3.camera);
             return;
           }
           B3.model.visible = true;
           if (B3.shadow) B3.shadow.visible = true;
-          if (B3.sprOpen){ B3.sprOpen.visible = true; B3.sprLen.visible = true; B3.sprIn.visible = true; }
+          if (B3.sprOpen){
+            B3.sprOpen.visible = true; B3.sprLen.visible = true; B3.sprIn.visible = true;
+            B3.leadOpen.visible = true; B3.leadLen.visible = true; B3.leadIn.visible = true;
+            B3.dotOpen.visible = true; B3.dotLen.visible = true; B3.dotIn.visible = true;
+          }
           bag3dSetProduct(d);
           var u = 0.01;
           var ph = bagPhase();
           var se = easeInOutCubic(ph.slide);
-          var ke = easeOutCubic(ph.shrink);
+          var ke = easeInOutCubic(ph.shrink);
           var bagW = lerp(d.opening, d.W + 12, ke);
           /* 空袋是真正扁平的一片：高度只有約 3mm（膜厚），上下邊線幾乎貼合，
              底部就是一條線、沒有底面矩形。產品滑入時袋子被撐開（oe 隨 slide 快速長高），
@@ -4559,47 +4922,115 @@
           /* 填充面在未裝入／裝入中（shrink=0）完全透明，只剩黃色邊線；
              收縮階段才從 0 平滑淡入到收縮完成的 0.38，袋面包緊產品、底部變成面。 */
           B3.bagMesh.material.opacity = lerp(0, 0.38, ke);
-          var zStart = (d.len / 2 + d.L / 2 + 90) * u;
-          B3.prod.position.set(0, d.H * u / 2, lerp(zStart, 0, se));
-          var extent = Math.max(d.opening, d.len, d.len / 2 + d.L + 90);
-          B3.modelScale = 5.6 / (extent * u);
+          var gapMm = 45;
+          var prodZmm = lerp(d.len / 2 + d.L / 2 + gapMm, 0, se);
+          B3.prod.position.set(0, d.H * u / 2, prodZmm * u);
+          /* modelScale 是單一均勻縮放，相對比例與真實 mm 一致
+             （例：500×250×60 推薦方案，袋子開口 320、長邊 640，
+              場景寬 3.2u、長 6.4u，比例 1:2 與 mm 相同）。 */
+          var maxH = Math.max(d.H * 1.45, d.H + 12, 3);
+          var halfX = Math.max(d.opening, d.W) / 2 + Math.max(55, d.opening * 0.22);
+          var halfY = maxH / 2 + Math.max(45, d.H * 0.8);
+          var zMin = -d.len / 2, zMax = d.len / 2 + gapMm + d.L;
+          var halfZ = (zMax - zMin) / 2 + 30;
+          var radiusMm = Math.sqrt(halfX * halfX + halfY * halfY + halfZ * halfZ);
+          B3.modelScale = 5.6 / (2 * radiusMm * u);
           B3.model.scale.setScalar(B3.modelScale);
+          /* 目前進度的實際包絡（袋子＋產品位置）：置中與取景都依它。
+             產品滑入、袋子收縮時包絡變小，相機平滑推近（camDist 阻尼），
+             模型全程置中並填滿舞台主要區域，不會縮在中央一小塊。 */
+          var envX = Math.max(bagW, d.W) / 2;
+          var envY = Math.max(bagH, d.H);
+          var envZ0 = Math.min(-bagL / 2, prodZmm - d.L / 2);
+          var envZ1 = Math.max(bagL / 2, prodZmm + d.L / 2);
+          var envCY = envY / 2, envCZ = (envZ0 + envZ1) / 2;
+          B3.inner.position.set(0, -envCY * u, -envCZ * u);
           B3.model.rotation.set(B3.rotX, B3.rotY, 0);
-          var hw = bagW * u / 2, topY = bagH * u + 0.32, frontZ = bagL * u / 2;
-          setDimLine(B3.lineOpen, [
-            [-hw, topY, frontZ], [hw, topY, frontZ],
-            [-hw, topY - 0.16, frontZ], [-hw, topY + 0.16, frontZ],
-            [hw, topY - 0.16, frontZ], [hw, topY + 0.16, frontZ]
-          ]);
-          var lx = hw + 0.38, hl = bagL * u / 2;
-          setDimLine(B3.lineLen, [
-            [lx, 0.05, -hl], [lx, 0.05, hl],
-            [lx - 0.16, 0.05, -hl], [lx + 0.16, 0.05, -hl],
-            [lx - 0.16, 0.05, hl], [lx + 0.16, 0.05, hl]
-          ]);
-          B3.aOpen.position.set(0, bagH * u + 1.3, frontZ - 0.3);
-          B3.aLen.position.set(hw + 1.45, bagH * u * 0.5, 0);
-          B3.aIn.position.set(-hw - 1.55, bagH * u * 0.55, frontZ + 0.1);
+          /* 自動取景：包絡 8 個角投影到預設視角的鏡頭右／上軸，逐角算透視距離，
+             讓模型佔舞台寬高約 75%（寬高取較嚴格者）；標籤約束在下方再疊加。
+             距離只依尺寸、進度與舞台寬高比（aspect），視窗縮放自動重算，
+             拖動旋轉時不跟著縮放。 */
+          var tanV = Math.tan(B3.camera.fov * Math.PI / 360);
+          var tanH = tanV * B3.camera.aspect;
+          var fill = 0.75;
+          var fitDist = 0;
+          for (var ix = -1; ix <= 1; ix += 2){
+            for (var iy = 0; iy <= 1; iy++){
+              for (var iz = 0; iz <= 1; iz++){
+                var cp = B3.tmpP.set(ix * envX * u, (iy * envY - envCY) * u,
+                                      ((iz ? envZ1 : envZ0) - envCZ) * u)
+                                 .applyMatrix4(B3.defRotM).multiplyScalar(B3.modelScale);
+                fitDist = Math.max(fitDist,
+                  cp.dot(B3.camDir) + Math.abs(cp.dot(B3.camRight)) / (fill * tanH),
+                  cp.dot(B3.camDir) + Math.abs(cp.dot(B3.camUp)) / (fill * tanV));
+              }
+            }
+          }
+          var dimOff = Math.min(45, Math.max(14, d.len * 0.045)) * u;
+          var tick = dimOff * 0.55;
+          var hw = bagW * u / 2, topY = bagH * u + dimOff, frontZ = bagL * u / 2;
+          setDimLine(B3.lineOpen,
+            -hw, topY, frontZ,  hw, topY, frontZ,
+            -hw, topY - tick, frontZ,  -hw, topY + tick, frontZ,
+             hw, topY - tick, frontZ,   hw, topY + tick, frontZ);
+          var lx = hw + dimOff * 1.2, hl = bagL * u / 2, ly = Math.max(bagH, 3) * u * 0.5;
+          setDimLine(B3.lineLen,
+            lx, ly, -hl,  lx, ly, hl,
+            lx - tick, ly, -hl,  lx + tick, ly, -hl,
+            lx - tick, ly, hl,   lx + tick, ly, hl);
+          /* 錨點落在被標示的邊上：開口上緣中點、長邊側邊中點、開口左側中點 */
+          B3.aOpen.position.set(0, bagH * u, frontZ);
+          B3.aLen.position.set(hw, bagH * u / 2, 0);
+          B3.aIn.position.set(-hw, bagH * u / 2, frontZ);
           syncBagLabels();
           if (B3.sprOpen){
-            [B3.lblOpenObj, B3.lblLenObj, B3.lblInObj].forEach(function(o){
-              o.sprite.scale.set(o.worldH * o.aspect * B3.modelScale, o.worldH * B3.modelScale, 1);
+            /* 標籤分散到模型外側：開口往上、長邊往右下、裝入往左下（鏡頭空間偏移，
+               dx/dy 為舞台半寬／半高比例；窄舞台等比收小偏移與字級）。
+               取景距離同時受標籤約束，標籤整塊留在舞台內、不遮模型本體；
+               引導線由錨點圓點連到標籤中心，旋轉時跟著錨點走。 */
+            var offS = Math.min(1, B3.camera.aspect / 1.45);
+            var lblS = Math.min(1, B3.camera.aspect / 1.35);
+            var specs = [
+              {obj:B3.lblOpenObj, anchor:B3.aOpen, lead:B3.leadOpen, dot:B3.dotOpen, dx:-0.02 * offS, dy:0.36 * offS, f:0.06 * lblS},
+              {obj:B3.lblLenObj, anchor:B3.aLen, lead:B3.leadLen, dot:B3.dotLen, dx:0.24 * offS, dy:-0.34 * offS, f:0.06 * lblS},
+              {obj:B3.lblInObj, anchor:B3.aIn, lead:B3.leadIn, dot:B3.dotIn, dx:-0.32 * offS, dy:-0.38 * offS, f:0.052 * lblS}
+            ];
+            specs.forEach(function(sp){
+              var a = sp.anchor.position;
+              fitDist = Math.max(fitDist, bagLabelFitDist(a.x / u, a.y / u, a.z / u,
+                sp.dx, sp.dy, sp.f, sp.obj.aspect, envCY, envCZ, tanH, tanV));
             });
-            B3.aOpen.getWorldPosition(B3.tmpV);
-            B3.sprOpen.position.copy(B3.tmpV);
-            B3.aLen.getWorldPosition(B3.tmpV);
-            B3.sprLen.position.copy(B3.tmpV);
-            B3.aIn.getWorldPosition(B3.tmpV);
-            B3.sprIn.position.copy(B3.tmpV);
-            /* 鏡頭空間偏移：不管模型轉到哪個角度，「裝入」標籤都固定在錨點的左下方，
-               不會被「開口」標籤擋住；Sprite 本身永遠正向面向鏡頭 */
-            B3.tmpR.set(1, 0, 0).applyQuaternion(B3.camera.quaternion);
-            B3.tmpU.set(0, 1, 0).applyQuaternion(B3.camera.quaternion);
-            B3.sprIn.position.addScaledVector(B3.tmpR, -0.45).addScaledVector(B3.tmpU, -0.8);
+            B3.targetCamDist = fitDist;
+            if (!B3.camDist) B3.camDist = B3.targetCamDist;
+            B3.camera.position.copy(B3.camDir).multiplyScalar(B3.camDist);
+            B3.camera.lookAt(0, 0, 0);
+            specs.forEach(function(sp){
+              var lblH = B3.camDist * sp.f;
+              sp.obj.sprite.scale.set(lblH * sp.obj.aspect, lblH, 1);
+              sp.anchor.getWorldPosition(B3.tmpV);
+              sp.dot.position.copy(B3.tmpV);
+              sp.dot.scale.setScalar(B3.camDist * 0.009);
+              sp.obj.sprite.position.copy(B3.tmpV)
+                .addScaledVector(B3.camRight, sp.dx * tanH * B3.camDist)
+                .addScaledVector(B3.camUp, sp.dy * tanV * B3.camDist);
+              var lp = sp.lead.geometry.getAttribute("position");
+              lp.setXYZ(0, B3.tmpV.x, B3.tmpV.y, B3.tmpV.z);
+              lp.setXYZ(1, sp.obj.sprite.position.x, sp.obj.sprite.position.y, sp.obj.sprite.position.z);
+              lp.needsUpdate = true;
+            });
+          } else {
+            B3.targetCamDist = fitDist;
+            if (!B3.camDist) B3.camDist = B3.targetCamDist;
+            B3.camera.position.copy(B3.camDir).multiplyScalar(B3.camDist);
+            B3.camera.lookAt(0, 0, 0);
           }
           B3.renderer.render(B3.scene, B3.camera);
-          $("bagStatus").textContent = bagStatusText();
-          if (!B3.sliderActive) $("bagProgress").value = String(Math.round(B3.progress * 1000));
+          var stTxt = bagStatusText();
+          if (stTxt !== B3.lastStatus){ B3.lastStatus = stTxt; $("bagStatus").textContent = stTxt; }
+          if (!B3.sliderActive){
+            var sv = Math.round(B3.progress * 1000);
+            if (sv !== B3.lastSlider){ B3.lastSlider = sv; $("bagProgress").value = String(sv); }
+          }
         }
         function startBagLoop(){
           if (B3.raf) return;
@@ -4607,22 +5038,39 @@
           B3.raf = requestAnimationFrame(bagLoop);
         }
         function bagLoop(ts){
-          if ($("panelBag").hidden){ B3.raf = 0; return; }
-          var dt = B3.lastTs ? Math.min(ts - B3.lastTs, 100) : 16;
+          if ($("panelBag").hidden || document.hidden){ B3.raf = 0; B3.lastTs = 0; return; }
+          /* delta-time 驅動：120Hz 與 60Hz 螢幕速度一致；dt 上限避免切回分頁時跳一大步 */
+          var dt = B3.lastTs ? Math.min(ts - B3.lastTs, 50) : 16;
           B3.lastTs = ts;
           if (B3.playing){
             B3.progress = Math.min(B3.progress + dt / 5200, 1);
+            B3.targetProgress = B3.progress;
             if (B3.progress >= 1){
               B3.playing = false; syncBagPlayBtn();
               if (B3.recording) scheduleBagRecStop();
             }
+          } else if (B3.progress !== B3.targetProgress){
+            /* 拉桿平滑插值（指數阻尼，與幀率無關），不一格一格跳 */
+            var kp = 1 - Math.exp(-dt / 65);
+            B3.progress += (B3.targetProgress - B3.progress) * kp;
+            if (Math.abs(B3.targetProgress - B3.progress) < 0.0004) B3.progress = B3.targetProgress;
           }
           if (!REDUCED_MOTION && !B3.dragging && performance.now() - B3.lastInteract > 2600){
-            B3.rotY += dt * 0.00005;
+            B3.targetRotY += dt * 0.00005;
+          }
+          var kr = 1 - Math.exp(-dt / 85);
+          B3.rotX += (B3.targetRotX - B3.rotX) * kr;
+          B3.rotY += (B3.targetRotY - B3.rotY) * kr;
+          if (B3.targetCamDist){
+            var kc = 1 - Math.exp(-dt / 140);
+            B3.camDist += (B3.targetCamDist - B3.camDist) * kc;
           }
           applyBagFrame();
           B3.raf = requestAnimationFrame(bagLoop);
         }
+        document.addEventListener("visibilitychange", function(){
+          if (!document.hidden && B3.ok && !$("panelBag").hidden) startBagLoop();
+        });
         var ICON_PLAY = '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="m7 4.5 13 7.5-13 7.5z"/></svg>';
         var ICON_PAUSE = '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M8.5 5v14M15.5 5v14"/></svg>';
         function syncBagPlayBtn(){
@@ -4634,7 +5082,7 @@
           if (B3.playing){
             B3.playing = false;
           } else {
-            if (B3.progress >= 1) B3.progress = 0;
+            if (B3.progress >= 1){ B3.progress = 0; B3.targetProgress = 0; }
             B3.playing = true;
             startBagLoop();
           }
@@ -4644,6 +5092,7 @@
           if (!B3.ok){ toast("3D 預覽尚未就緒"); return; }
           if (B3.recording) return;
           B3.progress = 0;
+          B3.targetProgress = 0;
           B3.playing = true;
           syncBagPlayBtn();
           startBagLoop();
@@ -4654,8 +5103,8 @@
           B3.sliderActive = true;
           B3.playing = false;
           syncBagPlayBtn();
-          B3.progress = (num(this.value) || 0) / 1000;
-          applyBagFrame();
+          B3.targetProgress = (num(this.value) || 0) / 1000;
+          startBagLoop();
         });
         $("bagProgress").addEventListener("change", function(){ B3.sliderActive = false; });
 
@@ -4797,6 +5246,7 @@
           };
           /* 進度歸零 → 開始錄製 → 完整播放一次；播完由 bagLoop 觸發 scheduleBagRecStop */
           B3.progress = 0;
+          B3.targetProgress = 0;
           B3.playing = false;
           B3.recording = true;
           setBagRecUi(true);
